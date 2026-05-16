@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import Fuse from 'fuse.js'
-import { readIndex } from '../../../utils/posts.js'
+import { readIndex } from '@/shared/lib/posts.js'
 
 export const runtime = 'edge'
 

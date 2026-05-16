@@ -1,3 +1,216 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply antialiased;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    @apply bg-indigo-500/50 text-white;
+  }
+}
+
+@layer components {
+  /* Kids fun animations */
+  .animate-bounce-in {
+    animation: bounceIn 0.6s ease-out;
+  }
+  
+  @keyframes bounceIn {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  
+  .animate-wiggle-slow {
+    animation: wiggle 3s ease-in-out infinite;
+  }
+  
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+  
+  /* Confetti effect */
+  .confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    animation: confettiFall 3s ease-in-out infinite;
+  }
+  
+  @keyframes confettiFall {
+    0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+  
+  /* Fun button styles */
+  .btn-kids {
+    @apply relative overflow-hidden px-6 py-3 rounded-2xl font-black text-white;
+    @apply transition-all duration-300;
+    @apply before:absolute before:inset-0 before:bg-white/20 before:scale-0 before:transition-transform before:duration-300;
+    @apply hover:before:scale-100;
+  }
+  
+  .btn-kids-coral {
+    @apply bg-gradient-to-r from-kids-coral to-kids-rocket;
+    @apply shadow-bounce hover:shadow-float;
+  }
+  
+  .btn-kids-mint {
+    @apply bg-gradient-to-r from-kids-mint to-kids-sky;
+    @apply shadow-bounce hover:shadow-float;
+  }
+  
+  .btn-kids-sunshine {
+    @apply bg-gradient-to-r from-kids-sunshine to-kids-peach text-gray-800;
+    @apply shadow-bounce hover:shadow-float;
+  }
+  
+  /* Card styles */
+  .card-kids {
+    @apply bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-3xl p-6;
+    @apply shadow-bounce hover:shadow-float transition-all duration-300;
+    @apply border-4 border-transparent hover:border-kids-lavender;
+  }
+  
+  .card-kids-interactive {
+    @apply cursor-pointer;
+    @apply hover:scale-105 hover:-translate-y-2;
+  }
+  
+  /* Glassmorphism */
+  .glass {
+    @apply bg-white/80 dark:bg-dark-card/80 backdrop-blur-xl border border-light-border dark:border-dark-border;
+    @apply shadow-soft-lg;
+  }
+
+  .glass-subtle {
+    @apply bg-white/50 dark:bg-white/5 backdrop-blur-md border border-transparent;
+  }
+
+  /* Neon effects */
+  .neon-border {
+    @apply border-neon-green/50 shadow-neon;
+  }
+
+  .neon-text {
+    @apply text-neon-green drop-shadow-[0_0_8px_rgba(0,255,157,0.5)];
+  }
+
+  /* Cards con mejor diseño */
+  .card-interactive {
+    @apply relative overflow-hidden;
+    @apply transition-all duration-300 ease-out;
+    @apply hover:shadow-glow hover:-translate-y-1;
+  }
+
+  .card-interactive::before {
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    @apply bg-card-shine;
+    content: '';
+  }
+
+  .card-interactive:hover::before {
+    @apply opacity-100;
+  }
+
+  /* Botones */
+  .btn-primary {
+    @apply px-6 py-3 rounded-xl font-semibold;
+    @apply bg-gradient-to-r from-accent-primary to-accent-secondary;
+    @apply text-white shadow-lg;
+    @apply hover:shadow-glow hover:scale-[1.02] active:scale-[0.98];
+    @apply transition-all duration-200;
+  }
+
+  .btn-secondary {
+    @apply px-5 py-2.5 rounded-lg font-medium;
+    @apply bg-slate-100 dark:bg-dark-card;
+    @apply text-slate-700 dark:text-slate-200;
+    @apply border border-slate-200 dark:border-dark-border;
+    @apply hover:border-accent-primary/50 hover:text-accent-primary;
+    @apply transition-all duration-200;
+  }
+
+  /* Tags/Niveles */
+  .level-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
+    @apply transition-all duration-200;
+  }
+
+  .level-easy {
+    @apply bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400;
+  }
+
+  .level-medium {
+    @apply bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400;
+  }
+
+  .level-hard {
+    @apply bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-400;
+  }
+  
+  /* Fun backgrounds */
+  .bg-dots {
+    background-image: radial-gradient(circle, rgba(255,255,255,0.3) 2px, transparent 2px);
+    background-size: 30px 30px;
+  }
+  
+  .bg-zigzag {
+    background-image: linear-gradient(135deg, rgba(255,255,255,0.1) 25%, transparent 25%), 
+                      linear-gradient(225deg, rgba(255,255,255,0.1) 25%, transparent 25%), 
+                      linear-gradient(45deg, rgba(255,255,255,0.1) 25%, transparent 25%), 
+                      linear-gradient(315deg, rgba(255,255,255,0.1) 25%, transparent 25%);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 0, 20px -20px, 0 20px;
+  }
+}
+
+@layer utilities {
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-kids-lavender rounded-full;
+    @apply hover:bg-kids-sky transition-colors;
+  }
+  
+  .dark ::-webkit-scrollbar-thumb {
+    @apply bg-purple-600;
+  }
+
+  /* Texto con gradiente */
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent-primary via-accent-secondary to-neon-pink;
+    @apply bg-clip-text text-transparent;
+  }
+  
+  /* Text strokes for fun effects */
+  .text-stroke-white {
+    -webkit-text-stroke: 2px white;
+    color: transparent;
+  }
+  
+  /* Animation delays */
+  .animation-delay-100 { animation-delay: 100ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+  .animation-delay-500 { animation-delay: 500ms; }
+  .animation-delay-700 { animation-delay: 700ms; }
+  .animation-delay-1000 { animation-delay: 1000ms; }
+}

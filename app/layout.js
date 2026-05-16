@@ -1,10 +1,8 @@
 import './globals.css'
 import { Space_Grotesk as SpaceGrotesk } from 'next/font/google'
-import { Header } from './components/Header.jsx'
-import { Footer } from './components/Footer.jsx'
-import { BuyBook } from './components/BuyBook.jsx'
-import { ThemeContextProvider } from '../context/ThemeContext'
-import ThemeProvider from '../provider/ThemeProvider'
+import { ThemeContextProvider } from '@/shared/model/ThemeContext'
+import { ThemeProvider } from '@/shared/ui/ThemeProvider'
+import { ThemeToggle } from '@/features/theme/ui/ThemeToggle/ThemeToggle'
 
 const spaceGrotesk = SpaceGrotesk({ weight: ['400', '700'], subsets: ['latin'] })
 
@@ -18,22 +16,36 @@ export default async function RootLayout ({ children }) {
   const stars = await fetchGitHubStars()
 
   return (
-    <html>
+    <html suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var theme = localStorage.getItem('theme');
+                  if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.classList.add('dark');
+                  } else {
+                    document.documentElement.classList.remove('dark');
+                  }
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
+      </head>
 
-      <body className={`${spaceGrotesk.className} overscroll-none`}>
+      <body className={`${spaceGrotesk.className} overscroll-none min-h-screen transition-colors duration-300`}>
         <ThemeContextProvider>
           <ThemeProvider>
-            <div className='bg-white text-black dark:bg-secondry dark:text-white'>
-              <div aria-hidden='true' className='absolute inset-0 z-0 overflow-hidden pointer-events-none'>
-                <div className='absolute top-0 scale-150 rounded-full bg-blue-gradient-radial w-96 h-96 left-14 opacity-20' />
-              </div>
-              <main className='block w-full max-w-6xl p-4 pb-32 m-auto'>
-                <Header stars={stars} />
-                {children}
-              </main>
-              <Footer />
-              <BuyBook />
+            {/* Theme Toggle - Fixed position */}
+            <div className='fixed top-4 right-4 z-50'>
+              <ThemeToggle />
             </div>
+            <main className='min-h-screen'>
+              {children}
+            </main>
           </ThemeProvider>
         </ThemeContextProvider>
       </body>

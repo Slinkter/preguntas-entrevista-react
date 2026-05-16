@@ -17,6 +17,94 @@ const MAP_LEVELS = {
   'errores típicos en react': LEVELS.ERRORS
 }
 
+/**
+ * Extracts metadata for the Cornell methodology: Summary, Key Concepts, and Quiz.
+ * @param {Object[]} tokens - The tokens of the question content.
+ * @param {string} title - The title of the question.
+ * @returns {Object} The extracted metadata.
+ */
+const extractMetadata = (tokens, title) => {
+  // 1. Summary: Extract the first sentence or a truncated version of the first paragraph
+  const firstParagraphToken = tokens.find(t => t.type === 'paragraph')
+  const firstParagraph = firstParagraphToken ? firstParagraphToken.text : ''
+  let summary = firstParagraph.replace(/\*\*/g, '').replace(/`/g, '').trim()
+  
+  if (summary.includes('. ')) {
+    summary = summary.split('. ')[0] + '.'
+  } else if (summary.length > 160) {
+    summary = summary.substring(0, 157) + '...'
+  }
+
+  // 2. Key Concepts: Recursively extract bold text and code spans
+  const concepts = new Set()
+  const processToken = (t) => {
+    if (t.text) {
+      const boldMatches = t.text.matchAll(/\*\*([^*]+)\*\*/g)
+      for (const match of boldMatches) {
+        const concept = match[1].trim()
+        if (concept.length > 2 && concept.length < 40) {
+          concepts.add(concept)
+        } else if (concept.length >= 40) {
+          // If bold is too long, split it into words and pick relevant ones
+          concept.split(' ').forEach(word => {
+            const clean = word.replace(/[.,]/g, '').trim()
+            if (clean.length > 4) concepts.add(clean)
+          })
+        }
+      }
+      const codeMatches = t.text.matchAll(/`([^`]+)`/g)
+      for (const match of codeMatches) {
+        const concept = match[1].trim()
+        if (concept.length > 2 && concept.length < 40) concepts.add(concept)
+      }
+    }
+    if (t.tokens) t.tokens.forEach(processToken)
+    if (t.items) t.items.forEach(processToken)
+  }
+
+  tokens.forEach(processToken)
+
+  // Add words from title as fallback or extra concepts
+  title.replace(/[¿?`]/g, '').split(' ').forEach(word => {
+    const clean = word.trim()
+    if (clean.length > 4) concepts.add(clean)
+  })
+
+  const keyConcepts = Array.from(concepts)
+    .filter(c => !c.toLowerCase().includes('volver a'))
+    .slice(0, 10)
+
+  // 3. Quiz: Simple auto-generated questions based on content
+  const quiz = [
+    {
+      question: `¿Qué es un concepto fundamental en "${title.replace(/[¿?]/g, '')}"?`,
+      options: [
+        keyConcepts[0] || 'La biblioteca de React',
+        'Uso de selectores globales de CSS',
+        'Manipulación directa del DOM real',
+        'Ninguna de las anteriores'
+      ],
+      answer: 0
+    },
+    {
+      question: `¿Cuál de estas afirmaciones se relaciona con el tema expuesto?`,
+      options: [
+        'Es una técnica obsoleta en el desarrollo moderno',
+        'No tiene impacto en el rendimiento de la aplicación',
+        `Se vincula con el concepto de ${keyConcepts[1] || 'renderizado eficiente'}`,
+        'Solo es aplicable en entornos de servidor'
+      ],
+      answer: 2
+    }
+  ]
+
+  return {
+    summary: summary || 'No hay un resumen disponible para esta sección.',
+    keyConcepts: keyConcepts.length > 0 ? keyConcepts : ['React', 'JavaScript'],
+    quiz
+  }
+}
+
 const addCodeHighlight = async (markdown) => {
   const codeBlockRegex = /^```(\w+)\n([a-z]*[\s\S]*?)\n```/gm
   for (const match of markdown.matchAll(codeBlockRegex)) {
@@ -97,14 +185,24 @@ const promises = tree.map((item, i) => {
     if (previousId !== id || isLast) {
       const content = marked.parser(stack)
 
+      const { summary, keyConcepts, quiz } = extractMetadata(stack, previousTitle)
+
       content
         .replace('<h4 ', '<h1 ')
         .replace('</h4', '</h1')
         .replace('<hr>', '')
 
       const promise = fs.outputJSON(
-        `./public/${previousId}.json`,
-        { id: previousId, level, title: previousTitle, content }
+        `./public/content/${previousId}.json`,
+        {
+          id: previousId,
+          level,
+          title: previousTitle,
+          content,
+          summary,
+          keyConcepts,
+          quiz
+        }
       )
 
       stack = []
