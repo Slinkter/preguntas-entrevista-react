@@ -210,17 +210,17 @@ export const Quiz = ({ questions }: QuizProps) => {
     <div className='bg-white dark:bg-slate-900 rounded-2xl border-2 border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden'>
 
       {/* Progress Header */}
-      <div className='px-6 pt-5 pb-4 border-b border-slate-100 dark:border-slate-800'>
-        <div className='flex items-center justify-between mb-3'>
+      <div className='px-4 sm:px-6 pt-4 sm:pt-5 pb-3 sm:pb-4 border-b border-slate-100 dark:border-slate-800'>
+        <div className='flex items-center justify-between mb-2 sm:mb-3 gap-2'>
           <span className='text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide'>
             Pregunta {currentQuestionIndex + 1} de {questions.length}
           </span>
-          <div className='flex items-center gap-3'>
+          <div className='flex items-center gap-2 sm:gap-3'>
             <span className='text-xs font-bold text-emerald-600 dark:text-emerald-400'>
               Puntos: {score}
             </span>
             <span className='text-xs font-bold text-blue-600 dark:text-blue-400'>
-              {Math.round(((currentQuestionIndex) / questions.length) * 100)}% completado
+              {Math.round(((currentQuestionIndex) / questions.length) * 100)}%
             </span>
           </div>
         </div>
@@ -243,7 +243,7 @@ export const Quiz = ({ questions }: QuizProps) => {
       </div>
 
       {/* Question */}
-      <div className='p-6'>
+      <div className='p-4 sm:p-6'>
         <AnimatePresence mode='wait'>
           <motion.div
             key={currentQuestionIndex}
@@ -252,17 +252,17 @@ export const Quiz = ({ questions }: QuizProps) => {
             exit={{ x: -20, opacity: 0 }}
             transition={{ duration: 0.25 }}
           >
-            <p className='text-base font-bold text-slate-900 dark:text-slate-100 mb-5 leading-snug'>
+            <p className='text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 mb-4 sm:mb-5 leading-snug'>
               {currentQuestion.question}
             </p>
 
             {/* Options */}
-            <div className='space-y-2.5 mb-5'>
+            <div className='space-y-2 sm:space-y-2.5 mb-4 sm:mb-5'>
               {currentQuestion.options.map((option, index) => {
                 const isSelected = selectedOption === index
                 const isCorrect = index === currentQuestion.answer
 
-                let btnClass = 'w-full p-3.5 text-left rounded-xl border-2 transition-all flex items-center gap-3 group '
+                let btnClass = 'w-full p-3 sm:p-3.5 text-left rounded-xl border-2 transition-all flex items-center gap-2 sm:gap-3 group '
 
                 if (!showResult) {
                   btnClass += 'border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-600 bg-white dark:bg-slate-800 cursor-pointer'
@@ -283,7 +283,7 @@ export const Quiz = ({ questions }: QuizProps) => {
                     aria-pressed={isSelected}
                   >
                     {/* Letter bubble */}
-                    <span className={`flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black transition-colors ${
+                    <span className={`flex-shrink-0 w-6 h-6 sm:w-7 sm:h-7 rounded-lg flex items-center justify-center text-xs font-black transition-colors ${
                       !showResult
                         ? 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-400 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/40 group-hover:text-blue-700 dark:group-hover:text-blue-300'
                         : isCorrect
@@ -295,7 +295,7 @@ export const Quiz = ({ questions }: QuizProps) => {
                     >
                       {showResult && isCorrect ? '✓' : showResult && isSelected ? '✗' : OPTION_LETTERS[index]}
                     </span>
-                    <span className='text-sm leading-snug'>{option}</span>
+                    <span className='text-xs sm:text-sm leading-snug'>{option}</span>
                   </button>
                 )
               })}
@@ -309,7 +309,7 @@ export const Quiz = ({ questions }: QuizProps) => {
                   animate={{ opacity: 1, height: 'auto', y: 0 }}
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.3 }}
-                  className={`rounded-xl p-4 mb-5 border ${
+                  className={`rounded-xl p-3 sm:p-4 mb-4 sm:mb-5 border ${
                     isCorrectAnswer
                       ? 'bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800/50'
                       : 'bg-amber-50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-800/50'
@@ -318,7 +318,7 @@ export const Quiz = ({ questions }: QuizProps) => {
                   <p className={`text-sm font-bold mb-1 ${isCorrectAnswer ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400'}`}>
                     {isCorrectAnswer ? '✅ ¡Correcto!' : '❌ No es correcto'}
                   </p>
-                  <p className={`text-xs leading-relaxed ${isCorrectAnswer ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300'}`}>
+                  <p className={`text-xs sm:text-sm leading-relaxed ${isCorrectAnswer ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300'}`}>
                     La respuesta correcta es: <strong>{currentQuestion.options[currentQuestion.answer]}</strong>.
                     Revisa el contenido de arriba para profundizar en este concepto.
                   </p>
