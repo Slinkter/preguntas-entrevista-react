@@ -23,7 +23,8 @@ export const Quiz = ({ questions }: QuizProps) => {
     nextQuestion,
     finishQuiz,
     resetQuiz,
-    userAnswers
+    userAnswers,
+    score
   } = useQuizStore()
 
   // Stable quiz ID based on first question text — avoids reset on every render
@@ -46,7 +47,7 @@ export const Quiz = ({ questions }: QuizProps) => {
   const handleOptionClick = (index: number) => {
     if (selectedOption !== null) return
     setSelectedOption(index)
-    setAnswer(currentQuestionIndex, index)
+    setAnswer(currentQuestionIndex, index, currentQuestion.answer)
   }
 
   const handleNext = () => {
@@ -214,9 +215,14 @@ export const Quiz = ({ questions }: QuizProps) => {
           <span className='text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide'>
             Pregunta {currentQuestionIndex + 1} de {questions.length}
           </span>
-          <span className='text-xs font-bold text-blue-600 dark:text-blue-400'>
-            {Math.round(((currentQuestionIndex) / questions.length) * 100)}% completado
-          </span>
+          <div className='flex items-center gap-3'>
+            <span className='text-xs font-bold text-emerald-600 dark:text-emerald-400'>
+              Puntos: {score}
+            </span>
+            <span className='text-xs font-bold text-blue-600 dark:text-blue-400'>
+              {Math.round(((currentQuestionIndex) / questions.length) * 100)}% completado
+            </span>
+          </div>
         </div>
 
         {/* Step dots */}
@@ -269,10 +275,8 @@ export const Quiz = ({ questions }: QuizProps) => {
                 }
 
                 return (
-                  <motion.button
+                  <button
                     key={index}
-                    whileHover={!showResult ? { scale: 1.01, x: 4 } : {}}
-                    whileTap={!showResult ? { scale: 0.99 } : {}}
                     onClick={() => handleOptionClick(index)}
                     disabled={showResult}
                     className={btnClass}
@@ -292,7 +296,7 @@ export const Quiz = ({ questions }: QuizProps) => {
                       {showResult && isCorrect ? '✓' : showResult && isSelected ? '✗' : OPTION_LETTERS[index]}
                     </span>
                     <span className='text-sm leading-snug'>{option}</span>
-                  </motion.button>
+                  </button>
                 )
               })}
             </div>
@@ -329,14 +333,12 @@ export const Quiz = ({ questions }: QuizProps) => {
                 animate={{ opacity: 1, y: 0 }}
                 className='flex justify-end'
               >
-                <motion.button
-                  whileHover={{ scale: 1.04 }}
-                  whileTap={{ scale: 0.96 }}
+                <button
                   onClick={handleNext}
-                  className='px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-sm transition-all shadow-md hover:shadow-lg'
+                  className='px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-sm transition-all shadow-md hover:shadow-lg active:scale-95'
                 >
                   {currentQuestionIndex < questions.length - 1 ? 'Siguiente →' : 'Ver resultados 🏆'}
-                </motion.button>
+                </button>
               </motion.div>
             )}
           </motion.div>

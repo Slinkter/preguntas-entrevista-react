@@ -21,7 +21,7 @@ export const ThemeProvider = ({ children }) => {
   }, [theme, mounted])
 
   return (
-    <div className={mounted ? theme : 'light'}>
+    <div className={mounted ? theme : ''}>
       {children}
     </div>
   )

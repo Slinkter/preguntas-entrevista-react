@@ -19,11 +19,14 @@ export const useQuizStore = create<QuizState>((set) => ({
   isFinished: false,
   userAnswers: [],
   selectedOption: null,
-  setAnswer: (questionIndex, answerIndex) =>
+  setAnswer: (questionIndex, answerIndex, correctAnswer) =>
     set((state) => {
       const newUserAnswers = [...state.userAnswers]
       newUserAnswers[questionIndex] = answerIndex
-      return { userAnswers: newUserAnswers }
+      const isCorrect = answerIndex === correctAnswer
+      const wasAlreadyCorrect = state.userAnswers[questionIndex] === correctAnswer
+      const scoreIncrement = isCorrect && !wasAlreadyCorrect ? 1 : 0
+      return { userAnswers: newUserAnswers, score: state.score + scoreIncrement }
     }),
   setSelectedOption: (index) => set({ selectedOption: index }),
   nextQuestion: () =>
