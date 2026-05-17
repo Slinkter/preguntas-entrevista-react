@@ -6,9 +6,19 @@ import { Header } from '@/widgets/header/ui/Header/Header'
 
 const spaceGrotesk = SpaceGrotesk({ weight: ['400', '700'], subsets: ['latin'] })
 
+export const metadata = {
+  title: 'React.wiki - Guía de Entrevistas de React',
+  description: 'Domina React desde los fundamentos hasta el nivel experto con nuestra guía técnica exhaustiva para entrevistas.',
+  openGraph: {
+    title: 'React.wiki - Guía de Entrevistas de React',
+    description: 'Domina React desde los fundamentos hasta el nivel experto.',
+    images: ['https://reactjs.wiki/og.png']
+  }
+}
+
 export default async function RootLayout ({ children }) {
   return (
-    <html suppressHydrationWarning>
+    <html suppressHydrationWarning lang='es'>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -16,11 +26,8 @@ export default async function RootLayout ({ children }) {
               (function() {
                 try {
                   var theme = localStorage.getItem('theme');
-                  if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                    document.documentElement.classList.add('dark');
-                  } else {
-                    document.documentElement.classList.remove('dark');
-                  }
+                  var isDark = theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                  document.documentElement.classList.toggle('dark', isDark);
                 } catch (e) {}
               })();
             `
@@ -28,7 +35,7 @@ export default async function RootLayout ({ children }) {
         />
       </head>
 
-      <body className={`${spaceGrotesk.className} overscroll-none min-h-screen bg-light-bg dark:bg-dark-bg text-zinc-900 dark:text-zinc-100 transition-colors duration-300`}>
+      <body className={`${spaceGrotesk.className} antialiased min-h-screen bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors duration-300`}>
         <ThemeContextProvider>
           <ThemeProvider>
             <main className='min-h-screen max-w-6xl mx-auto px-6'>
@@ -38,7 +45,6 @@ export default async function RootLayout ({ children }) {
           </ThemeProvider>
         </ThemeContextProvider>
       </body>
-
     </html>
   )
 }

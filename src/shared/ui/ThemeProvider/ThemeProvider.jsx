@@ -8,20 +8,16 @@ export const ThemeProvider = ({ children }) => {
 
   useEffect(() => {
     setMounted(true)
-  }, [])
+    const isDark = theme === 'dark'
+    document.documentElement.classList.toggle('dark', isDark)
+  }, [theme])
 
-  useEffect(() => {
-    if (mounted) {
-      if (theme === 'dark') {
-        document.documentElement.classList.add('dark')
-      } else {
-        document.documentElement.classList.remove('dark')
-      }
-    }
-  }, [theme, mounted])
+  if (!mounted) {
+    return <div className='invisible'>{children}</div>
+  }
 
   return (
-    <div className={mounted ? theme : ''}>
+    <div className={theme}>
       {children}
     </div>
   )

@@ -1,21 +1,31 @@
 export async function Footer () {
   return (
-    <footer className='w-full'>
-      <section className='max-w-6xl px-4 m-auto text-center md:text-right'>
-        <p>
-          <span className='text-zinc-500 dark:text-zinc-400 font-semibold'>¿Echas en falta una pregunta? ¡Avísanos!</span>
-        </p>
-      </section>
+    <footer className='w-full py-12 mt-24 border-t border-zinc-200 dark:border-zinc-800'>
+      <div className='flex flex-col md:flex-row items-center justify-between gap-6'>
+        <div className='flex items-center gap-2 text-zinc-500 dark:text-zinc-400 text-sm font-medium'>
+          <span>Desarrollado por midudev</span>
+          <span className='opacity-30'>•</span>
+          <span>Basado en React 18+</span>
+        </div>
 
-      <div className='mt-4 border-t md:py-4 dark:bg-primary dark:text-white bg-slate-100 dark:border-t-secondry border-t-slate-100'>
-        <section className='flex flex-col items-center justify-between w-full max-w-6xl gap-3 px-4 m-auto mx-auto md:flex-row'>
-          <p className='flex items-center text-sm opacity-75 gap-x-2'>Desarrollado con ❤️ por midudev</p>
-          <div className='flex gap-x-2'>
-            <p className='flex items-center justify-center gap-x-2 text-sm opacity-75'>
-              ¡Contribuye!
-            </p>
-          </div>
-        </section>
+        <div className='flex items-center gap-6'>
+          <a
+            href='https://github.com/midudev/preguntas-entrevista-react'
+            target='_blank'
+            rel='noopener noreferrer'
+            className='text-sm font-bold text-zinc-900 dark:text-zinc-100 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors'
+          >
+            GitHub
+          </a>
+          <a
+            href='https://youtube.com/midudev'
+            target='_blank'
+            rel='noopener noreferrer'
+            className='text-sm font-bold text-zinc-900 dark:text-zinc-100 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors'
+          >
+            YouTube
+          </a>
+        </div>
       </div>
     </footer>
   )

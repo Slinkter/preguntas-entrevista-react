@@ -11,9 +11,8 @@
   }
 
   body {
-    @apply antialiased;
+    @apply antialiased bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100;
     min-height: 100vh;
-    font-family: 'Inter', system-ui, sans-serif;
   }
 
   code, pre, kbd, samp {
@@ -21,182 +20,41 @@
   }
 
   ::selection {
-    @apply bg-indigo-500/40 text-white;
+    @apply bg-indigo-500/30 text-indigo-900 dark:text-indigo-100;
   }
 }
 
 @layer components {
-
-  /* ─── Level tokens ───────────────────────────────────────── */
+  /* Level tokens */
   .level-badge {
-    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase;
-  }
-  .level-principiante {
-    @apply bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/50;
-  }
-  .level-intermedio {
-    @apply bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-400 border border-blue-200 dark:border-blue-800/50;
-  }
-  .level-experto {
-    @apply bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-400 border border-purple-200 dark:border-purple-800/50;
-  }
-  .level-errores {
-    @apply bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400 border border-amber-200 dark:border-amber-800/50;
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase border;
   }
 
-  /* ─── Sidebar strip accent by level ─────────────────────── */
-  .accent-principiante { @apply bg-emerald-500; }
-  .accent-intermedio   { @apply bg-blue-500; }
-  .accent-experto      { @apply bg-purple-500; }
-  .accent-errores      { @apply bg-amber-500; }
-
-  /* ─── Reading progress bar ───────────────────────────────── */
-  .reading-progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 3px;
-    background: linear-gradient(90deg, #22c55e, #3b82f6, #a855f7);
-    z-index: 9999;
-    transform-origin: left;
-    transition: width 0.1s linear;
-  }
-
-  /* ─── Cornell layout helpers ─────────────────────────────── */
-  .cornell-grid {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    grid-template-rows: 1fr auto;
-    min-height: 500px;
-  }
-
-  @media (max-width: 768px) {
-    .cornell-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  /* ─── Glassmorphism ──────────────────────────────────────── */
-  .glass {
-    @apply bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-white/60 dark:border-slate-700/60;
-    @apply shadow-soft-lg;
-  }
-
-  .glass-subtle {
-    @apply bg-white/50 dark:bg-white/5 backdrop-blur-md border border-transparent;
-  }
-
-  .glass-dark {
-    @apply bg-slate-950/90 backdrop-blur-xl border-r border-slate-800;
-  }
-
-  /* ─── Neon effects (Sidebar) ─────────────────────────────── */
-  .neon-text {
-    @apply text-emerald-400 drop-shadow-[0_0_8px_rgba(34,197,94,0.5)];
-  }
-
-  .neon-border {
-    @apply border-emerald-500/50 shadow-[0_0_10px_rgba(34,197,94,0.3)];
-  }
-
-  /* ─── Cards ──────────────────────────────────────────────── */
-  .card-interactive {
-    @apply relative overflow-hidden;
-    @apply transition-all duration-300 ease-out;
-    @apply hover:shadow-glow hover:-translate-y-1;
-  }
-
-  .card-interactive::before {
-    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
-    @apply bg-card-shine;
-    content: '';
-  }
-
-  .card-interactive:hover::before {
-    @apply opacity-100;
-  }
-
-  /* ─── Buttons ────────────────────────────────────────────── */
-  .btn-primary {
-    @apply px-6 py-3 rounded-xl font-semibold;
-    @apply bg-gradient-to-r from-blue-600 to-indigo-600;
-    @apply text-white shadow-lg;
-    @apply hover:shadow-[0_0_20px_rgba(99,102,241,0.4)] hover:scale-[1.02] active:scale-[0.98];
-    @apply transition-all duration-200;
-  }
-
-  .btn-secondary {
-    @apply px-5 py-2.5 rounded-lg font-medium;
-    @apply bg-slate-100 dark:bg-slate-800;
-    @apply text-slate-700 dark:text-slate-200;
-    @apply border border-slate-200 dark:border-slate-700;
-    @apply hover:border-blue-400/50 hover:text-blue-600;
-    @apply transition-all duration-200;
-  }
-
-  /* ─── Quiz step indicator ────────────────────────────────── */
+  /* Quiz step indicator */
   .quiz-step-dot {
-    @apply w-2.5 h-2.5 rounded-full transition-all duration-300;
+    @apply w-2 h-2 rounded-full transition-all duration-300;
   }
   .quiz-step-dot-active {
-    @apply bg-blue-500 scale-125;
+    @apply bg-indigo-500 scale-125;
   }
   .quiz-step-dot-done {
     @apply bg-emerald-500;
   }
   .quiz-step-dot-pending {
-    @apply bg-slate-200 dark:bg-slate-700;
-  }
-
-  /* ─── Concept highlight animation ────────────────────────── */
-  @keyframes highlightPulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(59,130,246,0.4); }
-    50% { box-shadow: 0 0 0 6px rgba(59,130,246,0); }
-  }
-  .concept-highlight {
-    animation: highlightPulse 1s ease-in-out 2;
-  }
-
-  /* ─── Fun kids styles kept for homepage ─────────────────── */
-  .animate-bounce-in { animation: bounceIn 0.6s ease-out; }
-  @keyframes bounceIn {
-    0% { transform: scale(0); opacity: 0; }
-    50% { transform: scale(1.1); }
-    100% { transform: scale(1); opacity: 1; }
-  }
-
-  .btn-kids {
-    @apply relative overflow-hidden px-6 py-3 rounded-2xl font-black text-white;
-    @apply transition-all duration-300;
-  }
-
-  .card-kids {
-    @apply bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-3xl p-6;
-    @apply shadow-bounce hover:shadow-float transition-all duration-300;
+    @apply bg-zinc-200 dark:bg-zinc-800;
   }
 }
 
 @layer utilities {
-  /* Scrollbar */
-  ::-webkit-scrollbar { width: 8px; }
-  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  /* Custom scrollbar for modern feel */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
   ::-webkit-scrollbar-thumb {
-    @apply bg-slate-300 dark:bg-slate-700 rounded-full;
-    @apply hover:bg-slate-400 dark:hover:bg-slate-600 transition-colors;
+    @apply bg-zinc-200 dark:bg-zinc-800 rounded-full border-4 border-white dark:border-zinc-950;
+    @apply hover:bg-zinc-300 dark:hover:bg-zinc-700 transition-colors;
   }
-
-  /* Gradient text */
-  .text-gradient {
-    @apply bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600;
-    @apply bg-clip-text text-transparent;
-  }
-
-  /* Prose link suppression (no external links) */
-  .prose a[href^="http"]::after { display: none; }
-
-  /* Animation delays */
-  .animation-delay-100 { animation-delay: 100ms; }
-  .animation-delay-200 { animation-delay: 200ms; }
-  .animation-delay-300 { animation-delay: 300ms; }
-  .animation-delay-500 { animation-delay: 500ms; }
 }

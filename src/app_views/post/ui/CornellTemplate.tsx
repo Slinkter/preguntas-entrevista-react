@@ -1,11 +1,11 @@
 'use client'
 
-import React, { useEffect, useState, useCallback } from 'react'
+import React, { useEffect, useState, useCallback, useRef } from 'react'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
+import { m, LazyMotion, domAnimation } from 'framer-motion'
 import { PostData } from '@/entities/post/model/types'
 import { Quiz } from '@/features/quiz/ui/Quiz'
-import { DiagramViewer } from '@/widgets/diagram-viewer/ui/DiagramViewer'
+import { ChevronLeft, ChevronRight, Hash, Bookmark } from 'lucide-react'
 
 interface CornellTemplateProps {
   post: PostData;
@@ -19,27 +19,12 @@ const LEVEL_LABELS: Record<number, string> = {
 }
 
 const LEVEL_CLASSES: Record<number, string> = {
-  0: 'level-principiante',
-  1: 'level-intermedio',
-  2: 'level-experto',
-  [-1]: 'level-errores'
+  0: 'text-emerald-600 bg-emerald-50 border-emerald-100 dark:text-emerald-400 dark:bg-emerald-950/20 dark:border-emerald-900/30',
+  1: 'text-blue-600 bg-blue-50 border-blue-100 dark:text-blue-400 dark:bg-blue-950/20 dark:border-blue-900/30',
+  2: 'text-purple-600 bg-purple-50 border-purple-100 dark:text-purple-400 dark:bg-purple-950/20 dark:border-purple-900/30',
+  [-1]: 'text-amber-600 bg-amber-50 border-amber-100 dark:text-amber-400 dark:bg-amber-950/20 dark:border-amber-900/30'
 }
 
-const LEVEL_ACCENT: Record<number, string> = {
-  0: 'from-emerald-500 to-teal-500',
-  1: 'from-blue-500 to-indigo-500',
-  2: 'from-purple-500 to-violet-500',
-  [-1]: 'from-amber-500 to-orange-500'
-}
-
-const LEVEL_EMOJIS: Record<number, string> = {
-  0: '🌱',
-  1: '🔥',
-  2: '🏆',
-  [-1]: '⚠️'
-}
-
-// ─── Reading Progress Hook ────────────────────────────────────
 function useReadingProgress () {
   const [progress, setProgress] = useState(0)
 
@@ -60,225 +45,207 @@ export const CornellTemplate = ({ post }: CornellTemplateProps) => {
   const { title, content, level, keyConcepts, summary, quiz, prev, next } = post
   const progress = useReadingProgress()
   const levelLabel = LEVEL_LABELS[level] ?? 'Principiante'
-  const levelClass = LEVEL_CLASSES[level] ?? 'level-principiante'
-  const accentGradient = LEVEL_ACCENT[level] ?? LEVEL_ACCENT[0]
-  const levelEmoji = LEVEL_EMOJIS[level] ?? '🌱'
+  const levelClass = LEVEL_CLASSES[level] ?? LEVEL_CLASSES[0]
+  const containerRef = useRef<HTMLDivElement>(null)
 
   const markAsRead = useCallback(() => {
     if (typeof window === 'undefined' || !post.id) return
     try {
-      const stored = localStorage.getItem('read')
+      const stored = localStorage.getItem('read:v1')
       const list: string[] = stored ? JSON.parse(stored) : []
       if (!list.includes(post.id)) {
-        localStorage.setItem('read', JSON.stringify([...list, post.id]))
+        localStorage.setItem('read:v1', JSON.stringify([...list, post.id]))
       }
     } catch {}
   }, [post.id])
 
-  // Mark as read when user reaches 80% scroll
   useEffect(() => {
-    if (progress >= 80) markAsRead()
+    if (progress >= 90) markAsRead()
   }, [progress, markAsRead])
 
-  return (
-    <div className='max-w-5xl mx-auto px-3 sm:px-4 py-6 sm:py-8 font-inter'>
+  // Copy code functionality and wrap in section
+  useEffect(() => {
+    if (!containerRef.current) return
+    const codeBlocks = containerRef.current.querySelectorAll('pre')
 
-      {/* ── Reading Progress Bar ───────────────────────────── */}
-      <div
-        className='reading-progress'
-        style={{ width: `${progress}%` }}
-        role='progressbar'
-        aria-valuenow={Math.round(progress)}
-        aria-valuemin={0}
-        aria-valuemax={100}
-      />
+    codeBlocks.forEach((block) => {
+      if (block.parentElement?.classList.contains('code-section-wrapper')) return
 
-      {/* ── Breadcrumb ─────────────────────────────────────── */}
-      <motion.nav
-        initial={{ opacity: 0, y: -8 }}
-        animate={{ opacity: 1, y: 0 }}
-        className='flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-4 sm:mb-6 flex-wrap'
-        aria-label='Breadcrumb'
-      >
-        <Link href='/' className='hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium'>
-          Inicio
-        </Link>
-        <span className="text-slate-400">›</span>
-        <span className={`level-badge ${levelClass}`}>
-          {levelEmoji} {levelLabel}
+      const wrapper = document.createElement('section')
+      wrapper.className = 'code-section-wrapper my-8 rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-hidden bg-zinc-50 dark:bg-zinc-900/50 shadow-sm'
+
+      const header = document.createElement('div')
+      header.className = 'flex items-center justify-between px-4 py-2 bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800'
+
+      const headerTitle = document.createElement('div')
+      headerTitle.className = 'flex items-center gap-2'
+      headerTitle.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-500"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+        <span class="text-[10px] font-black uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Fragmento de Código</span>
+      `
+
+      const copyButton = document.createElement('button')
+      copyButton.className = 'flex items-center gap-1.5 px-2 py-1 rounded-md hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-500 dark:text-zinc-400 transition-colors'
+      copyButton.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        <span class="text-[10px] font-bold uppercase tracking-wider">Copiar</span>
+      `
+
+      header.appendChild(headerTitle)
+      header.appendChild(copyButton)
+
+      block.parentNode?.insertBefore(wrapper, block)
+      wrapper.appendChild(header)
+      wrapper.appendChild(block)
+
+      // Batch style updates via cssText to reduce reflows
+      block.style.cssText = 'margin: 0; border: none; border-radius: 0; box-shadow: none; position: relative;'
+
+      const handleCopy = () => {
+        const code = block.querySelector('code')?.innerText || ''
+        navigator.clipboard.writeText(code).then(() => {
+          const originalHTML = copyButton.innerHTML
+          copyButton.innerHTML = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-500"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-500">Copiado</span>
+          `
+          const timeout = setTimeout(() => {
+            copyButton.innerHTML = originalHTML
+          }, 2000)
+          return () => clearTimeout(timeout)
+        })
+      }
+
+      copyButton.addEventListener('click', handleCopy)
+    })
+  }, [content])
+
+  const prevLink = prev
+    ? (
+      <Link href={`/${prev.id}#content`} className='group p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500 transition-all'>
+        <span className='text-xs font-bold text-zinc-400 uppercase tracking-widest block mb-2'>Anterior</span>
+        <span className='text-lg font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 flex items-center gap-2'>
+          <ChevronLeft size={20} />
+          {prev.text}
         </span>
-        <span className="text-slate-400">›</span>
-        <span className='text-slate-700 dark:text-slate-300 font-medium truncate max-w-[180px] sm:max-w-[280px]'>{title}</span>
-      </motion.nav>
+      </Link>
+      )
+    : <div />
 
-      {/* ── Cornell Header ──────────────────────────────────── */}
-      <motion.header
-        initial={{ opacity: 0, y: -16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className='mb-6 sm:mb-8'
-      >
-        {/* Level strip */}
-        <div className={`h-1 sm:h-1.5 w-full rounded-full bg-gradient-to-r ${accentGradient} mb-4 sm:mb-6 opacity-80`} />
-
-        <div className='flex items-start justify-between gap-3 sm:gap-4 flex-wrap'>
-          <h1 className='text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 dark:text-slate-50 leading-tight max-w-3xl'>
-            {title}
-          </h1>
-          <span className={`level-badge ${levelClass} shrink-0 text-xs sm:text-sm`}>
-            {levelEmoji} {levelLabel}
-          </span>
+  return (
+    <LazyMotion features={domAnimation}>
+      <div className='max-w-4xl mx-auto px-4 py-12 md:py-20' ref={containerRef}>
+        {/* Progress Bar */}
+        <div className='fixed top-0 left-0 w-full h-1 z-50 bg-zinc-100 dark:bg-zinc-800'>
+          <m.div
+            className='h-full bg-indigo-600'
+            initial={{ width: 0 }}
+            animate={{ width: `${progress}%` }}
+          />
         </div>
-      </motion.header>
 
-      {/* ── Cornell Grid ────────────────────────────────────── */}
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.1 }}
-        className='rounded-2xl overflow-hidden border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-lg mb-8 sm:mb-10'
-      >
-        <div className='cornell-grid'>
+        {/* Header Info */}
+        <m.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className='flex flex-wrap items-center gap-4 mb-8'
+        >
+          <Link href='/' className='text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors'>
+            <ChevronLeft size={20} className='inline mr-1' />
+            Volver al inicio
+          </Link>
+          <span className={`px-3 py-1 rounded-full text-xs font-bold border ${levelClass}`}>
+            {levelLabel}
+          </span>
+        </m.div>
 
-          {/* Cue Column — Key Concepts */}
-          <aside className='border-r-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-4 sm:p-5'>
-            <h2 className='text-[10px] uppercase font-black tracking-widest text-slate-400 dark:text-slate-500 mb-3 sm:mb-4'>
-              📌 Conceptos Clave
-            </h2>
-            <div className='flex flex-col gap-2'>
-              {keyConcepts && keyConcepts.length > 0
-                ? keyConcepts.map((concept, index) => (
-                  <motion.span
-                    initial={{ opacity: 0, x: -8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.2 + index * 0.07 }}
-                    key={index}
-                    className='text-xs sm:text-sm font-semibold text-blue-800 dark:text-blue-300 bg-blue-50 dark:bg-blue-900/20 px-2 sm:px-2.5 py-1.5 rounded-lg border border-blue-100 dark:border-blue-800/40 leading-snug'
-                  >
-                    {concept}
-                  </motion.span>
-                ))
-                : (
-                  <p className='text-xs text-slate-400 dark:text-slate-600 italic'>
-                    Los conceptos clave aparecen aquí
-                  </p>
-                  )}
+        {/* Main Content Area */}
+        <article className='space-y-12'>
+          <header>
+            <div className='flex items-center gap-2 text-indigo-600 dark:text-indigo-400 mb-4'>
+              <Hash size={24} strokeWidth={3} />
+              <span className='text-sm font-black uppercase tracking-widest'>Pregunta</span>
             </div>
-          </aside>
+            <h1 className='text-3xl md:text-5xl font-black text-zinc-900 dark:text-white leading-tight'>
+              {title}
+            </h1>
+          </header>
 
-          {/* Notes Column — Main Content */}
-          <main id='content' className='p-5 sm:p-7 md:p-10 min-h-[400px] scroll-mt-20 sm:scroll-mt-24'>
-            <h2 className='text-[10px] uppercase font-black tracking-widest text-slate-400 dark:text-slate-500 mb-4 sm:mb-6'>
-              📝 Notas
-            </h2>
-            <article
-              className='prose prose-slate dark:prose-invert max-w-none
-                prose-headings:font-black prose-headings:text-slate-900 dark:prose-headings:text-slate-100
-                prose-h2:text-xl prose-h3:text-lg
-                prose-p:text-base prose-p:leading-relaxed prose-p:text-slate-700 dark:prose-p:text-slate-300
-                prose-strong:text-blue-700 dark:prose-strong:text-blue-300
-                prose-code:text-pink-600 dark:prose-code:text-pink-400 prose-code:font-mono prose-code:text-sm
-                prose-pre:rounded-xl prose-pre:border prose-pre:border-slate-700
-                prose-a:text-blue-600 dark:prose-a:text-blue-400 prose-a:no-underline hover:prose-a:underline
-                prose-li:text-slate-700 dark:prose-li:text-slate-300'
+          {/* Answer Section */}
+          <section className='pt-8 border-t border-zinc-200 dark:border-zinc-800'>
+            <div className='flex items-center gap-2 text-emerald-600 dark:text-emerald-400 mb-8'>
+              <Bookmark size={24} strokeWidth={3} />
+              <span className='text-sm font-black uppercase tracking-widest'>Respuesta</span>
+            </div>
+
+            <div
+              className='prose prose-lg prose-zinc dark:prose-invert max-w-none
+                prose-headings:font-bold prose-headings:text-zinc-900 dark:prose-headings:text-zinc-100
+                prose-p:text-zinc-700 dark:prose-p:text-zinc-300 prose-p:leading-relaxed
+                prose-strong:text-zinc-900 dark:prose-strong:text-zinc-100
+                prose-code:text-indigo-600 dark:prose-code:text-indigo-400 prose-code:bg-indigo-50 dark:prose-code:bg-indigo-950/30 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:before:content-none prose-code:after:content-none
+                prose-pre:bg-zinc-900 dark:prose-pre:bg-zinc-950 prose-pre:border prose-pre:border-zinc-800
+                prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-a:no-underline hover:prose-a:underline
+                prose-blockquote:border-l-4 prose-blockquote:border-indigo-500 prose-blockquote:bg-indigo-50 dark:prose-blockquote:bg-indigo-950/10 prose-blockquote:py-1 prose-blockquote:px-6 prose-blockquote:rounded-r-xl'
               dangerouslySetInnerHTML={{ __html: content }}
             />
-          </main>
+          </section>
 
-        </div>
+          {/* Key Concepts - integrated more cleanly */}
+          {keyConcepts && keyConcepts.length > 0 && (
+            <section className='bg-zinc-50 dark:bg-zinc-900/50 rounded-2xl p-8 border border-zinc-200 dark:border-zinc-800'>
+              <h3 className='text-sm font-black uppercase tracking-widest text-zinc-500 mb-6'>Conceptos Clave</h3>
+              <div className='flex flex-wrap gap-2'>
+                {keyConcepts.map((concept) => (
+                  <span key={concept} className='px-3 py-1.5 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-sm font-medium text-zinc-700 dark:text-zinc-300'>
+                    {concept}
+                  </span>
+                ))}
+              </div>
+            </section>
+          )}
 
-        {/* Summary Footer */}
-        {summary && (
-          <footer className={`border-t-2 border-slate-200 dark:border-slate-700 p-4 sm:p-6 bg-gradient-to-r ${accentGradient} text-white`}>
-            <h2 className='text-[10px] uppercase font-black tracking-widest text-white/70 mb-1.5 sm:mb-2'>
-              💡 Resumen
-            </h2>
-            <p className='text-base sm:text-lg font-semibold leading-relaxed'>
-              {summary}
-            </p>
-          </footer>
-        )}
-      </motion.div>
+          {/* Summary */}
+          {summary && (
+            <section className='bg-indigo-600 rounded-2xl p-8 text-white shadow-lg'>
+              <h3 className='text-xs font-black uppercase tracking-widest text-white/70 mb-4'>Resumen Rápido</h3>
+              <p className='text-xl font-bold leading-relaxed text-white'>
+                {summary}
+              </p>
+            </section>
+          )}
 
-      {/* ── Interactive Features ─────────────────────────────── */}
-      <section className='space-y-8 sm:space-y-10'>
-
-        {/* Concept Map */}
-        {keyConcepts && keyConcepts.length > 0 && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.5 }}
-          >
-            <DiagramViewer concepts={keyConcepts} title={title} />
-          </motion.div>
-        )}
-
-        {/* Quiz */}
-        {quiz && quiz.length > 0 && (
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.5 }}
-          >
-            <div className='flex items-center gap-3 mb-5'>
-              <span className='text-2xl'>🧠</span>
-              <h2 className='text-2xl font-black text-slate-900 dark:text-white'>
-                Autoevaluación
-              </h2>
-              <span className='ml-auto level-badge level-intermedio'>
-                {quiz.length} preguntas
-              </span>
-            </div>
-            <Quiz questions={quiz} />
-          </motion.div>
-        )}
-      </section>
-
-      {/* ── Prev / Next Navigation ────────────────────────────── */}
-      {(prev || next) && (
-        <motion.nav
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className='mt-10 sm:mt-14 pt-6 sm:pt-8 border-t-2 border-slate-200 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4'
-          aria-label='Navegación de preguntas'
-        >
-          {prev
-            ? (
-              <Link
-                href={`/${prev.id}#content`}
-                className='group flex flex-col gap-1 p-3 sm:p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-600 bg-white dark:bg-slate-900 transition-all hover:shadow-md'
-              >
-                <span className='text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider flex items-center gap-1'>
-                  ← Anterior
+          {/* Quiz Section */}
+          {quiz && quiz.length > 0 && (
+            <section className='pt-12 border-t border-zinc-200 dark:border-zinc-800'>
+              <div className='flex items-center gap-3 mb-8'>
+                <h2 className='text-3xl font-black text-zinc-900 dark:text-white'>Autoevaluación</h2>
+                <span className='px-2 py-0.5 bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 text-[10px] font-bold rounded uppercase'>
+                  {quiz.length} Preguntas
                 </span>
-                <span className='text-sm font-bold text-slate-800 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2'>
-                  {prev.text}
+              </div>
+              <Quiz questions={quiz} />
+            </section>
+          )}
+        </article>
+
+        {/* Navigation */}
+        {(prev || next) && (
+          <nav className='mt-24 pt-12 border-t border-zinc-200 dark:border-zinc-800 grid grid-cols-1 md:grid-cols-2 gap-6'>
+            {prevLink}
+
+            {next && (
+              <Link href={`/${next.id}#content`} className='group p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500 transition-all text-right'>
+                <span className='text-xs font-bold text-zinc-400 uppercase tracking-widest block mb-2'>Siguiente</span>
+                <span className='text-lg font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 flex items-center gap-2 justify-end'>
+                  {next.text}
+                  <ChevronRight size={20} />
                 </span>
               </Link>
-              )
-            : <div />}
-
-          {next && (
-            <Link
-              href={`/${next.id}#content`}
-              className='group flex flex-col gap-1 p-3 sm:p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-600 bg-white dark:bg-slate-900 transition-all hover:shadow-md sm:items-end text-left sm:text-right'
-            >
-              <span className='text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider flex items-center gap-1 sm:justify-end'>
-                Siguiente →
-              </span>
-              <span className='text-sm font-bold text-slate-800 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2'>
-                {next.text}
-              </span>
-            </Link>
-          )}
-        </motion.nav>
-      )}
-
-    </div>
+            )}
+          </nav>
+        )}
+      </div>
+    </LazyMotion>
   )
 }

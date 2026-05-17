@@ -1,5 +1,6 @@
 ### Principiante
 
+<a id="que-es-react"></a>
 #### ¿Qué es React?
 
 **React es una biblioteca de JavaScript de código abierto para construir interfaces de usuario.** Está basada en la componetización de la UI: la interfaz se divide en componentes independientes, que contienen su propio estado. Cuando el estado de un componente cambia, React vuelve a renderizar la interfaz.
@@ -21,6 +22,7 @@ Enlaces de interés:
 
 ---
 
+<a id="cuales-son-las-caracteristicas-principales-de-react"></a>
 #### ¿Cuáles son las características principales de React?
 
 Las características principales de React son:
@@ -39,6 +41,7 @@ Las características principales de React son:
 
 ---
 
+<a id="que-significa-exactamente-que-sea-declarativo"></a>
 #### ¿Qué significa exactamente que sea declarativo?
 
 No le decimos cómo debe renderizar la interfaz a base de instrucciones. Le decimos qué debe renderizar y React se encarga de renderizarlo.
@@ -56,6 +59,7 @@ element<span class="token punctuation">.</span>innerHTML <span class="token oper
 
 ---
 
+<a id="que-es-un-componente"></a>
 #### ¿Qué es un componente?
 
 Un componente es una pieza de código que renderiza una parte de la interfaz. Los componentes pueden ser parametrizados, reutilizados y pueden contener su propio estado.
@@ -66,6 +70,7 @@ En React los componentes se crean usando funciones o clases.
 
 ---
 
+<a id="que-es-jsx"></a>
 #### ¿Qué es JSX?
 
 React usa JSX para declarar qué debe renderizar. JSX es una extensión de JavaScript que permite escribir un código más cercano visualmente a HTML, que mejora la legibilidad del código y hace que sea más fácil de entender.
@@ -94,6 +99,7 @@ Ambos códigos son equivalentes.
 
 ---
 
+<a id="como-se-transforma-el-jsx"></a>
 #### ¿Cómo se transforma el JSX?
 
 **El JSX se transforma en código JavaScript compatible en el navegador usando un *transpilador* o *compilador***. El más famoso es a día de hoy Babel, que utiliza una serie de plugins para ser compatible con la transformación, pero existen otros como SWC.
@@ -106,6 +112,7 @@ Hay casos especiales en los que un transpilador no es necesario. Por ejemplo, **
 
 ---
 
+<a id="cual-es-la-diferencia-entre-componente-y-elemento-en-react"></a>
 #### ¿Cuál es la diferencia entre componente y elemento en React?
 
 Un componente es una función o clase que recibe props y devuelve un elemento.
@@ -138,6 +145,7 @@ Un elemento es un objeto que representa un nodo del DOM o una instancia de un co
 
 ---
 
+<a id="como-crear-un-componente-en-react"></a>
 #### ¿Cómo crear un componente en React?
 
 Los componentes en React son funciones o clases que devuelven un elemento de React. Hoy en día lo más recomendado es usar funciones:
@@ -162,6 +170,7 @@ Lo importante es que el nombre de la función o clase empiece con una letra may�
 
 ---
 
+<a id="que-son-las-props-en-react"></a>
 #### ¿Qué son las props en React?
 
 Las props son las propiedades de un componente. Son datos que se pasan de un componente a otro. Por ejemplo, si tienes un componente `Button` que muestra un botón, puedes pasarle una prop `text` para que el botón muestre ese texto:
@@ -185,6 +194,7 @@ Las props son una forma de parametrizar nuestros componentes igual que hacemos c
 
 ---
 
+<a id="que-es-y-para-que-sirve-la-prop-children-en-react"></a>
 #### ¿Qué es y para qué sirve la prop `children` en React?
 
 La prop `children` es una prop especial que se pasa a los componentes. Es un objeto que contiene los elementos que envuelve un componente.
@@ -214,6 +224,7 @@ Conocer y saber usar la prop `children` es muy importante para crear componentes
 
 ---
 
+<a id="que-diferencia-hay-entre-props-y-state"></a>
 ####  ¿Qué diferencia hay entre props y state?
 
 Las *props* son un objeto que **se pasan como argumentos de un componente padre a un componente hijo**. Son inmutables y no se pueden modificar desde el componente hijo.
@@ -226,6 +237,7 @@ Así que mientras tanto *props* como *state* afectan al renderizado del componen
 
 ---
 
+<a id="se-puede-inicializar-un-estado-con-el-valor-de-una-prop-que-pasa-si-lo-haces-y-que-hay-que-tener-en-cuenta"></a>
 #### ¿Se puede inicializar un estado con el valor de una prop? ¿Qué pasa si lo haces y qué hay que tener en cuenta?
 
 Sí, se puede inicializar el estado con el valor de una prop. Pero hay que tener en cuenta que, si la prop cambia, el estado no se actualizará automáticamente. Esto es porque el estado se inicializa una vez, cuando el componente se monta por primera vez.
@@ -276,6 +288,7 @@ Es un error muy común pensar que la prop actualizará el estado, así que tenlo
 
 ---
 
+<a id="que-es-el-renderizado-condicional-en-react"></a>
 #### ¿Qué es el renderizado condicional en React?
 
 El renderizado condicional es la forma de mostrar un componente u otro dependiendo de una condición.
@@ -304,6 +317,7 @@ Es preferible utilizar el operador ternario. *Kent C. Dodds* tiene un artículo 
 
 ---
 
+<a id="como-puedes-aplicar-clases-css-a-un-componente-en-react-y-por-que-no-se-puede-usar-class"></a>
 #### ¿Cómo puedes aplicar clases CSS a un componente en React y por qué no se puede usar `class`?
 
 Para aplicar clases CSS a un componente en React usamos la prop `className`:
@@ -322,6 +336,7 @@ La razón por la que se llama `className` es porque `class` es una palabra reser
 
 ---
 
+<a id="como-puedes-aplicar-estilos-en-linea-a-un-componente-en-react"></a>
 #### ¿Cómo puedes aplicar estilos en línea a un componente en React?
 
 Para aplicar estilos CSS en línea a un componente en React usamos la prop `style`. La diferencia de cómo lo haríamos con HTML, es que en React los estilos se pasan como un objeto y no como una cadena de texto (esto puede verse más claro con los dobles corchetes, los primeros para indicar que es una expresión JavaScript, y los segundos para crear el objeto):
@@ -340,6 +355,7 @@ Fíjate que, además, los nombres de las propiedades CSS están en camelCase.
 
 ---
 
+<a id="como-puedo-aplicar-estilos-de-forma-condicional-a-un-componente-en-react"></a>
 #### ¿Cómo puedo aplicar estilos de forma condicional a un componente en React?
 
 Puedes aplicar estilos de forma condicional a un componente en React usando la prop `style` y un operador ternario:
@@ -382,6 +398,7 @@ En este caso, si la prop `primary` es `true`, se añadirá la clase `primary` al
 
 ---
 
+<a id="que-es-el-renderizado-de-listas-en-react"></a>
 #### ¿Qué es el renderizado de listas en React?
 
 El renderizado de listas es la forma de iterar un array de elementos y renderizar elementos de React para cada uno de ellos.
@@ -406,6 +423,7 @@ El elemento `li` tiene una prop `key` que es un identificador único para cada e
 
 ---
 
+<a id="como-puedes-escribir-comentarios-en-react"></a>
 #### ¿Cómo puedes escribir comentarios en React?
 
 Si vas a escribir un comentario fuera del renderizado de un componente, puedes usar la sintaxis de comentarios de JavaScript sin problemas:
@@ -437,6 +455,7 @@ Si vas a escribir un comentario dentro del renderizado de un componente, debes e
 
 ---
 
+<a id="como-anadir-un-evento-a-un-componente-en-react"></a>
 #### ¿Cómo añadir un evento a un componente en React?
 
 Para añadir un evento a un componente en React usamos la sintaxis `on` y el nombre del evento nativo del navegador en *camelCase*:
@@ -455,6 +474,7 @@ En este caso, el componente `Button` recibe una prop `onClick` que es una funci�
 
 ---
 
+<a id="como-puedo-pasar-un-parametro-a-una-funcion-que-maneja-un-evento-en-react"></a>
 #### ¿Cómo puedo pasar un parámetro a una función que maneja un evento en React?
 
 Para pasar un parámetro a una función que maneja un evento en React podemos usar una función anónima:
@@ -487,6 +507,7 @@ También puedes crear una función que ejecuta la función `onClick` pasándole 
 
 ---
 
+<a id="que-es-el-estado-en-react"></a>
 #### ¿Qué es el estado en React?
 
 El estado es un objeto que contiene datos que pueden cambiar en el tiempo. En React, el estado se usa para controlar los cambios en la interfaz.
@@ -547,6 +568,7 @@ Con un componente de clase, la creación del estado sería así:
 
 ---
 
+<a id="que-son-los-hooks"></a>
 #### ¿Qué son los hooks?
 
 Los Hooks son una API de React que nos permite tener estado, y otras características de React, en los componentes creados con una function.
@@ -559,6 +581,7 @@ Hooks es gancho y, precisamente, lo que hacen, es que te permiten enganchar tus 
 
 ---
 
+<a id="que-hace-el-hook-usestate"></a>
 #### ¿Qué hace el hook `useState`?
 
 El hook `useState` es utilizado para crear variables de estado, quiere decir que su valor es dinámico, que este puede cambiar en el tiempo y eso requiere una re-renderización del componente donde se utiliza
@@ -592,6 +615,7 @@ En este ejemplo mostramos como el valor de `count` se inicializa en 0, y tambié
 
 ---
 
+<a id="que-significa-la-expresion-subir-el-estado"></a>
 #### ¿Qué significa la expresión "subir el estado"?
 
 Cuando varios componentes necesitan compartir los mismos datos de un estado, entonces se recomienda elevar ese estado compartido hasta su ancestro común más cercano.
@@ -698,6 +722,7 @@ Con esto, lo que hemos hecho es *elevar el estado*. Lo hemos movido desde el com
 
 ---
 
+<a id="que-hace-el-hook-useeffect"></a>
 #### ¿Qué hace el hook `useEffect`?
 
 El hook `useEffect` se usa para ejecutar código cuando se renderiza el componente o cuando cambian las dependencias del efecto.
@@ -730,6 +755,7 @@ En este ejemplo mostramos un mensaje en consola cuando carga el componente y cad
 
 ---
 
+<a id="explica-casos-de-uso-del-hook-useeffect"></a>
 #### Explica casos de uso del hook `useEffect`
 
 Podemos usar el hook `useEffect` de diferentes formas, tales como:
@@ -744,6 +770,7 @@ Podemos usar el hook `useEffect` de diferentes formas, tales como:
 
 ---
 
+<a id="como-suscribirse-a-un-evento-en-useeffect"></a>
 #### Cómo suscribirse a un evento en `useEffect`
 
 Dentro de `useEffect` nos podemos suscribir a eventos del navegador, como el evento `resize` para saber cuando el usuario cambia el tamaño de la ventana. Es importante que nos desuscribamos cuando el componente se desmonte para evitar fugas de memoria. Para ello, tenemos que devolver una función dentro del `useEffect` que se ejecutará cuando el componente se desmonte.
@@ -772,6 +799,7 @@ Dentro de `useEffect` nos podemos suscribir a eventos del navegador, como el eve
 
 ---
 
+<a id="que-hace-el-hook-useid"></a>
 #### ¿Qué hace el hook `useId`?
 
 `useId` es un hook para generar identificadores únicos que se pueden pasar a los atributos de las etiquetas HTML y es especialmente útil para accesibilidad.
@@ -832,6 +860,7 @@ Como ves en `App` estamos usando el componente dos veces. Si pusieramos una id a
 
 ---
 
+<a id="como-podemos-ejecutar-codigo-cuando-el-componente-se-monta"></a>
 #### ¿Cómo podemos ejecutar código cuando el componente se monta?
 
 Podemos ejecutar código cuando el componente se monta usando el hook `useEffect` sin pasarle ninguna dependencia. En este caso, la función que se pasa como primer parámetro se ejecutará cuando el componente se monte.
@@ -852,6 +881,7 @@ Podemos ejecutar código cuando el componente se monta usando el hook `useEffect
 
 ---
 
+<a id="que-son-los-fragments-en-react"></a>
 #### ¿Qué son los Fragments en React?
 
 Los *Fragments* son una forma de agrupar elementos sin añadir un elemento extra al DOM, ya que React no permite devolver varios elementos en un componente, solo un elemento raíz.
@@ -884,6 +914,7 @@ También podemos usar la sintaxis de abreviatura:
 
 ---
 
+<a id="por-que-es-recomendable-usar-fragment-en-vez-de-un-div"></a>
 #### ¿Por qué es recomendable usar Fragment en vez de un div?
 
 Las razones por las que es recomendable usar Fragment en vez de un `div` a la hora de envolver varios elementos son:
@@ -897,6 +928,7 @@ Las razones por las que es recomendable usar Fragment en vez de un `div` a la ho
 
 ---
 
+<a id="que-es-el-compound-components-pattern"></a>
 #### ¿Qué es el Compound Components Pattern?  
 
 Es un patrón de diseño de componentes que se basa en crear un componente padre con un solo objetivo, proporcionarle a sus hijos las propiedades necesarias para que se rendericen sin problemas.
@@ -940,6 +972,7 @@ Enlaces de interés:
 
 ---
 
+<a id="como-puedes-inicializar-un-proyecto-de-react-desde-cero"></a>
 #### ¿Cómo puedes inicializar un proyecto de React desde cero?
 
 Existen diversas formas de inicializar un proyecto de React desde cero. Entre las más populares están:
@@ -972,6 +1005,7 @@ Cada uno de ellos es un empaquetador de aplicaciones web. Se encargan de resolve
 
 ---
 
+<a id="que-es-react-dom"></a>
 #### ¿Qué es React DOM?
 
 React DOM es la librería que se encarga de renderizar los componentes de React para el navegador. Hay que tener en cuenta que React es una biblioteca que se puede usar en diferentes entornos (dispositivos móviles, apps de escritorio, terminal...).
@@ -982,6 +1016,7 @@ Mientras que la biblioteca de *React*, a secas, es el motor de creación de comp
 
 
 
+<a id="que-javascript-necesito-para-aprender-react"></a>
 #### ¿Qué JavaScript necesito para aprender React?
 
 ##### JavaScript que necesitas para aprender React
@@ -1397,8 +1432,10 @@ Conforme tu UI sea más grande y compleja, estos objetos tendrán más informaci
 
 ---
 
+<a id="intermedio"></a>
 ### Intermedio
 
+<a id="como-crear-un-hook-personalizado-custom-hook"></a>
 #### ¿Cómo crear un hook personalizado (*custom hook*)?
 
 Un hook personalizado es una función que empieza con la palabra `use` y que puede utilizar otros hooks. Son ideales para reutilizar lógica en diferentes componentes. Por ejemplo, podemos crear un hook personalizado para extraer la gestión del estado de un contador:
@@ -1434,6 +1471,7 @@ Para usarlo en un componente:
 
 ---
 
+<a id="cuantos-useeffect-puede-tener-un-componente"></a>
 #### ¿Cuántos `useEffect` puede tener un componente?
 
 Aunque normalmente los componentes de React solo cuentan con un `useEffect` lo cierto es que podemos tener tantos `useEffect` como queramos en un componente. Cada uno de ellos se ejecutará cuando se renderice el componente o cuando cambien las dependencias del efecto.
@@ -1442,6 +1480,7 @@ Aunque normalmente los componentes de React solo cuentan con un `useEffect` lo c
 
 ---
 
+<a id="como-podemos-ejecutar-codigo-cuando-el-componente-se-desmonta-del-arbol"></a>
 #### ¿Cómo podemos ejecutar código cuando el componente se desmonta del árbol?
 
 Podemos ejecutar código cuando el componente se desmonta usando el hook `useEffect` y dentro devolver una función con el código que queremos ejecutar. En este caso, la función que se pasa como primer parámetro del `useEffect` se ejecutará cuando el componente se monte, y la función que es retornada se ejecutará cuando se desmonte.
@@ -1466,6 +1505,7 @@ Esto es muy útil para limpiar recursos que se hayan creado en el componente, co
 
 ---
 
+<a id="como-puedes-cancelar-una-peticion-a-una-api-en-useeffect-correctamente"></a>
 #### Cómo puedes cancelar una petición a una API en `useEffect` correctamente
 
 Cuando hacemos una petición a una API, podemos cancelarla para evitar que se ejecute cuando el componente se desmonte usando `AbortController` como hacemos en este ejemplo:
@@ -1518,6 +1558,7 @@ Esto también funciona con `axios`:
 
 ---
 
+<a id="cuales-son-las-reglas-de-los-hooks-en-react"></a>
 #### ¿Cuáles son las reglas de los hooks en React?
 
 Los hooks en React tienen dos reglas fundamentales:
@@ -1529,6 +1570,7 @@ Los hooks en React tienen dos reglas fundamentales:
 
 ---
 
+<a id="que-diferencia-hay-entre-useeffect-y-uselayouteffect"></a>
 #### ¿Qué diferencia hay entre `useEffect` y `useLayoutEffect`?
 
 Aunque ambos son muy parecidos, tienen una pequeña diferencia en el momento en el que se ejecutan.
@@ -1543,6 +1585,7 @@ Normalmente, el 99% de las veces, vas a querer utilizar `useEffect` y, además, 
 
 ---
 
+<a id="que-son-mejores-los-componentes-de-clase-o-los-componentes-funcionales"></a>
 #### ¿Qué son mejores los componentes de clase o los componentes funcionales?
 
 Desde que en *React 16.8.0* se incluyeron los hooks, los componentes de funciones pueden hacer casi todo lo que los componentes de clase.
@@ -1561,6 +1604,7 @@ Por otro lado, los componentes de clase nos permiten usar el ciclo de vida de lo
 
 ---
 
+<a id="como-mantener-los-componentes-puros-y-que-ventajas-tiene"></a>
 #### ¿Cómo mantener los componentes puros y qué ventajas tiene?
 
 Los componentes puros son aquellos que no tienen estado y que no tienen efectos secundarios. Esto quiere decir que no tienen ningún tipo de lógica que no sea la de renderizar la interfaz.
@@ -1583,6 +1627,7 @@ En este caso, el componente `Button` recibe una prop `text` que es un string. El
 
 ---
 
+<a id="que-es-la-hidratacion-hydration-en-react"></a>
 #### ¿Qué es la hidratación (hydration) en React?
 
 Cuando renderizamos nuestra aplicación en el servidor, React genera un HTML estático. Este HTML estático es simplemente un string que contiene el HTML que se va a mostrar en la página.
@@ -1597,6 +1642,7 @@ De esta forma, en el cliente, React reutiliza este HTML estático y se dedica a 
 
 ---
 
+<a id="que-es-el-server-side-rendering-y-que-ventajas-tiene"></a>
 #### ¿Qué es el Server Side Rendering y qué ventajas tiene?
 
 El *Server Side Rendering* es una técnica que consiste en renderizar el HTML en el servidor y enviarlo al cliente. Esto nos permite que el usuario vea la interfaz de la aplicación antes de que se cargue el JavaScript.
@@ -1607,6 +1653,7 @@ Esta técnica nos permite mejorar la experiencia de usuario y mejorar el SEO de 
 
 ---
 
+<a id="como-puedes-crear-un-server-side-rendering-con-react-desde-cero"></a>
 #### ¿Cómo puedes crear un Server Side Rendering con React desde cero?
 
 Para crear un Server Side Rendering con React desde cero podemos usar el paquete `react-dom/server` que nos permite renderizar componentes de React en el servidor.
@@ -1632,6 +1679,7 @@ Esto nos devolverá el HTML de la aplicación al acceder a la ruta `/`.
 
 ---
 
+<a id="puedes-poner-un-ejemplo-de-efectos-colaterales-en-react"></a>
 #### ¿Puedes poner un ejemplo de efectos colaterales en React?
 
 Igual que las funciones en JavaScript, los componentes de React también pueden tener *side effects* (efectos colaterales). Un efecto colateral significa que el componente manipula o lee información que no está dentro de su ámbito.
@@ -1661,6 +1709,7 @@ Aquí puedes ver un ejemplo simple de un componente que tiene un efecto colatera
 
 ---
 
+<a id="que-diferencia-hay-entre-componentes-controlados-y-no-controlados-que-ventajas-y-desventajas-tienen"></a>
 #### ¿Qué diferencia hay entre componentes controlados y no controlados? ¿Qué ventajas y desventajas tienen?
 
 A la hora de trabajar con formularios en React, tenemos dos tipos de componentes: los componentes controlados y los componentes no controlados.
@@ -1688,6 +1737,7 @@ La ventaja de este tipo de componentes es que se crean de forma muy fácil y no 
 
 ---
 
+<a id="que-son-los-high-order-components-hoc"></a>
 #### ¿Qué son los High Order Components (HOC)?
 
 Los High Order Components son funciones que reciben un componente como parámetro y devuelven un componente.
@@ -1712,6 +1762,7 @@ Con la llegada de los hooks, los HOCs se han vuelto menos populares, pero todav�
 
 ---
 
+<a id="que-son-las-render-props"></a>
 #### ¿Qué son las render props?
 
 Son un patrón de diseño de React que nos permite reutilizar código entre componentes e inyectar información en el renderizado de los componentes.
@@ -1750,6 +1801,7 @@ Este patrón es usado por grandes bibliotecas como `react-router`, `formik` o `r
 
 ---
 
+<a id="por-que-no-podemos-usar-un-if-en-el-renderizado-de-un-componente"></a>
 #### ¿Por qué no podemos usar un `if` en el renderizado de un componente?
 
 En React, no podemos usar un `if` en el renderizado de un componente porque no es una expresión válida de JavaScript, es una declaración. Las expresiones son aquellas que devuelven un valor y las declaraciones no devuelven ningún valor.
@@ -1779,6 +1831,7 @@ De la misma forma, tampoco podemos usar `for`, `while` o `switch` dentro del ren
 
 ---
 
+<a id="por-que-debemos-utilizar-una-funcion-para-actualizar-el-estado-de-react"></a>
 #### ¿Por qué debemos utilizar una función para actualizar el estado de React?
 
 A la hora de actualizar el estado de React, debemos utilizar la función que nos facilita el hook `useState` para actualizar el estado.
@@ -1797,6 +1850,7 @@ Por otro lado, llamar a una función le permite a React saber que el estado ha c
 
 ---
 
+<a id="que-es-el-ciclo-de-vida-de-un-componente-en-react"></a>
 #### ¿Qué es el ciclo de vida de un componente en React?
 
 En los componentes de clase, el ciclo de vida de un componente se divide en tres fases:
@@ -1821,6 +1875,7 @@ En cada uno de estos métodos podemos ejecutar código que nos permita controlar
 
 ---
 
+<a id="por-que-puede-ser-mala-practica-usar-el-index-como-key-en-un-listado-de-react"></a>
 #### ¿Por qué puede ser mala práctica usar el `index` como key en un listado de React?
 
 Cuando renderizamos una lista de elementos, React necesita saber qué elementos han cambiado, han sido añadidos o eliminados.
@@ -1870,6 +1925,7 @@ Un ejemplo donde se ve el problema:
 
 ---
 
+<a id="para-que-sirve-el-hook-usememo"></a>
 #### ¿Para qué sirve el hook `useMemo`?
 
 El hook `useMemo` es un hook que nos permite memorizar el resultado de una función. Esto quiere decir que si la función que le pasamos como parámetro no ha cambiado, no se ejecuta de nuevo y se devuelve el resultado que ya se había calculado.
@@ -1897,6 +1953,7 @@ La ventaja es que si la prop `count` no cambia, se evita el cálculo del doble y
 
 ---
 
+<a id="es-buena-idea-usar-siempre-usememo-para-optimizar-nuestros-componentes"></a>
 #### ¿Es buena idea usar siempre `useMemo` para optimizar nuestros componentes?
 
 No. `useMemo` es una herramienta que nos permite optimizar nuestros componentes, pero no es una herramienta mágica que nos va a hacer que nuestros componentes sean más rápidos. A veces el cálculo de un valor es tan rápido que no merece la pena memorizarlo. Incluso, en algunos casos, puede ser más lento memorizarlo que calcularlo de nuevo.
@@ -1905,6 +1962,7 @@ No. `useMemo` es una herramienta que nos permite optimizar nuestros componentes,
 
 ---
 
+<a id="para-que-sirve-el-hook-usecallback"></a>
 #### ¿Para qué sirve el hook `useCallback`?
 
 El hook `useCallback` es un hook que nos permite memorizar una función. Esto quiere decir que si la función que le pasamos como parámetro no ha cambiado, no se ejecuta de nuevo y se devuelve la función que ya se había calculado.
@@ -1934,6 +1992,7 @@ La ventaja es que si la prop `count` o la prop `onIncrement` no cambian, se evit
 
 ---
 
+<a id="es-buena-idea-usar-siempre-usecallback-para-optimizar-nuestros-componentes"></a>
 #### ¿Es buena idea usar siempre `useCallback` para optimizar nuestros componentes?
 
 No. `useCallback` es una herramienta que nos permite optimizar nuestros componentes, pero no es una herramienta mágica que nos va a hacer que nuestros componentes sean más rápidos. A veces la creación de una función es tan rápida que no merece la pena memorizarla. Incluso, en algunos casos, puede ser más lento memorizarla que crearla de nuevo.
@@ -1942,6 +2001,7 @@ No. `useCallback` es una herramienta que nos permite optimizar nuestros componen
 
 ---
 
+<a id="cual-es-la-diferencia-entre-usecallback-y-usememo"></a>
 #### ¿Cuál es la diferencia entre `useCallback` y `useMemo`?
 
 La diferencia entre `useCallback` y `useMemo` es que `useCallback` memoriza una función y `useMemo` memoriza el resultado de una función.
@@ -1958,6 +2018,7 @@ En cualquier caso, en realidad, `useCallback` es una versión especializada de `
 
 ---
 
+<a id="que-son-las-refs-en-react"></a>
 #### ¿Qué son las refs en React?
 
 Las refs nos permiten crear una referencia a un elemento del DOM o a un valor que se mantendrá entre renderizados. Se pueden declarar por medio del comando `createRef` o con el hook `useRef`.
@@ -1966,6 +2027,7 @@ Las refs nos permiten crear una referencia a un elemento del DOM o a un valor qu
 
 ---
 
+<a id="como-funciona-el-hook-useref"></a>
 #### ¿Cómo funciona el hook `useRef`?
 
 En el siguiente ejemplo vamos a guardar la referencia en el DOM a un elemento `<input>` y vamos a cambiar el foco a ese elemento cuando hacemos clic en el botón.
@@ -1996,6 +2058,7 @@ Para acceder al elemento del DOM, usamos la propiedad `current` de la referencia
 
 ---
 
+<a id="que-hace-el-hook-uselayouteffect"></a>
 #### ¿Qué hace el hook `useLayoutEffect`?
 
 `useLayoutEffect` funciona igual que el hook `useEffect`, con la excepción de que este se dispara sincrónicamente después de leer todas las mutaciones del DOM.
@@ -2029,6 +2092,7 @@ El orden de ejecución del `useLayoutEffect`, ya que se ejecuta de forma síncro
 
 ---
 
+<a id="que-son-los-componentes-stateless"></a>
 #### ¿Qué son los componentes *stateless*?
 
 Los componentes *stateless* son componentes que no tienen estado. Estos componentes se crean con una `function` y no tienen acceso al estado de la aplicación. La ventaja que tienen estos componentes es que hace que sea más fácil crear componentes puros (que siempre renderizan lo mismo para unas mismas props).
@@ -2046,6 +2110,7 @@ Los componentes *stateless* son componentes que no tienen estado. Estos componen
 
 ---
 
+<a id="como-puedes-prevenir-el-comportamiento-por-defecto-de-un-evento-en-react"></a>
 #### ¿Cómo puedes prevenir el comportamiento por defecto de un evento en React?
 
 Para prevenir el comportamiento por defecto de un evento en React, debemos usar el método `preventDefault`:
@@ -2066,6 +2131,7 @@ Para prevenir el comportamiento por defecto de un evento en React, debemos usar 
 
 ---
 
+<a id="que-es-el-strictmode-en-react"></a>
 #### ¿Qué es el `StrictMode` en React?
 
 El `StrictMode` es un componente que nos permite activar algunas comprobaciones de desarrollo en React. Por ejemplo, detecta componentes que se renderizan de forma innecesaria o funcionalidades obsoletas que se están usando.
@@ -2084,6 +2150,7 @@ El `StrictMode` es un componente que nos permite activar algunas comprobaciones 
 
 ---
 
+<a id="por-que-es-recomendable-exportar-los-componentes-de-react-de-forma-nombrada"></a>
 #### ¿Por qué es recomendable exportar los componentes de React de forma nombrada?
 
 Los componentes de React se pueden exportar de dos formas:
@@ -2144,6 +2211,7 @@ Los exports nombrados nos obligan a usar el mismo nombre en todos los archivos y
 
 ---
 
+<a id="como-puedes-exportar-multiples-componentes-de-un-mismo-archivo"></a>
 #### ¿Cómo puedes exportar múltiples componentes de un mismo archivo?
 
 Para exportar múltiples componentes de un mismo archivo, podemos usar la exportación nombrada:
@@ -2161,6 +2229,7 @@ Para exportar múltiples componentes de un mismo archivo, podemos usar la export
 
 ---
 
+<a id="como-puedo-importar-de-forma-dinamica-un-componente-en-react"></a>
 #### ¿Cómo puedo importar de forma dinámica un componente en React?
 
 Para importar de forma dinámica un componente en React debemos usar la función `import()`, el método `lazy()` de React y el componente `Suspense`.
@@ -2197,6 +2266,7 @@ El componente `Suspense` nos permite mostrar un mensaje mientras se está cargan
 
 ---
 
+<a id="cuando-y-por-que-es-recomendable-importar-componentes-de-forma-dinamica"></a>
 #### ¿Cuando y por qué es recomendable importar componentes de forma dinámica?
 
 En React, nuestras aplicaciones están creadas a partir de componentes. Estos componentes se pueden importar de forma **estática o dinámica**.
@@ -2251,6 +2321,7 @@ Así que siempre debemos intentar cargar los componentes de forma dinámica cuan
 
 ---
 
+<a id="solo-se-pueden-cargar-componentes-de-forma-dinamica-si-se-exportan-por-defecto"></a>
 #### ¿Sólo se pueden cargar componentes de forma dinámica si se exportan por defecto?
 
 No, no es necesario que los componentes se exporten por defecto para poder cargarlos de forma dinámica. Podemos exportarlos de forma nombrada y cargarlos de forma dinámica... pero no es lo más recomendable ya que el código necesario es mucho más lioso.
@@ -2311,6 +2382,7 @@ Otra opción es tener un fichero intermedio que exporte el componente de forma p
 
 ---
 
+<a id="que-es-el-contexto-en-react-como-puedo-crearlo-y-consumirlo"></a>
 #### ¿Qué es el contexto en React? ¿Cómo puedo crearlo y consumirlo?
 
 El contexto es una forma de pasar datos a través de la jerarquía de componentes sin tener que pasar props manualmente en cada nivel.
@@ -2340,6 +2412,7 @@ Para consumir el contexto, debemos usar el hook `useContext`:
 
 ---
 
+<a id="que-es-el-syntheticevent-en-react"></a>
 #### ¿Qué es el `SyntheticEvent` en React?
 
 El `SyntheticEvent` es una abstracción del evento nativo del navegador. Esto le permite a React tener un comportamiento consistente en todos los navegadores.
@@ -2358,6 +2431,7 @@ Dentro del `SyntheticEvent` puede encontrarse una referencia al evento nativo en
 
 ---
 
+<a id="que-es-flushsync-en-react"></a>
 #### ¿Qué es `flushSync` en React?
 
 `flushSync(callback)` Obliga a React a ejecutar de manera síncrona todas las actualizaciones de los state dentro del callback proporcionado. Así se asegura que el DOM se actualiza inmediatamente.
@@ -2391,6 +2465,7 @@ NOTA: `flushSync` puede afectar significativamente el rendimiento. Úsalo con mo
 
 ---
 
+<a id="que-son-los-error-boundaries-en-react"></a>
 #### ¿Qué son los Error Boundaries en React?
 
 Los Error Boundaries son componentes que nos permiten manejar los errores que se producen en el árbol de componentes. Para crear un Error Boundary, debemos crear un componente que implemente el método `componentDidCatch`:
@@ -2441,6 +2516,7 @@ Por ahora no existe una forma nativa de crear un Error Boundary en una función 
 
 ---
 
+<a id="que-son-las-forward-refs"></a>
 #### ¿Qué son las Forward Refs?
 
 El reenvío de referencia o *Forward Refs* es una técnica que nos permite acceder a una referencia de un componente hijo desde un componente padre.
@@ -2480,6 +2556,7 @@ Para la gran mayoría de componentes esto no es necesario pero puede ser útil p
 
 ---
 
+<a id="como-puedo-validar-el-tipo-de-mis-props"></a>
 #### ¿Cómo puedo validar el tipo de mis props?
 
 React proporciona una forma de validar el tipo de las props de un componente en tiempo de ejecución y en modo desarrollo. Esto es útil para asegurarnos de que los componentes se están utilizando correctamente.
@@ -2519,6 +2596,7 @@ A todas estas se le puede añadir la propiedad `isRequired` para indicar que es 
 
 ---
 
+<a id="como-puedo-validar-las-propiedades-de-un-objeto-con-proptypes"></a>
 #### ¿Cómo puedo validar las propiedades de un objeto con PropTypes?
 
 Para validar las propiedades de un objeto que se pasa como prop, podemos usar la propiedad `shape` de `PropTypes`:
@@ -2541,6 +2619,7 @@ App<span class="token punctuation">.</span>propTypes <span class="token operator
 
 ---
 
+<a id="como-puedo-validar-las-propiedades-de-un-array-con-proptypes"></a>
 #### ¿Cómo puedo validar las propiedades de un array con PropTypes?
 
 Para validar las propiedades de un array que se pasa como prop, podemos usar la propiedad `arrayOf` de `PropTypes`:
@@ -2571,6 +2650,7 @@ En este caso estamos validando que `items` sea un array y que cada uno de sus el
 
 ---
 
+<a id="como-puedo-inyectar-html-directamente-en-un-componente-de-react"></a>
 #### ¿Cómo puedo inyectar HTML directamente en un componente de React?
 
 Una de las razones por las que se creó React es para evitar los ataques XSS (*Cross-Site Scripting*), impidiendo que un usuario pueda inyectar código HTML en la página.
@@ -2607,6 +2687,7 @@ Como ves, **el nombre ya nos indica que es una propiedad peligrosa y que debemos
 
 ---
 
+<a id="por-que-puede-ser-mala-idea-pasar-siempre-todas-las-props-de-un-objeto-a-un-componente"></a>
 #### ¿Por qué puede ser mala idea pasar siempre todas las props de un objeto a un componente?
 
 Digamos que tenemos un componente `App` que recibe un objeto `props` con todas las props que necesita:
@@ -2633,6 +2714,7 @@ En este caso, `Layout` está pasando todas las props que recibe a `App`. Esto pu
 
 ---
 
+<a id="cual-es-el-proposito-del-atributo-key-en-react-y-por-que-es-importante-usarlo-correctamente-al-renderizar-listas-de-elementos"></a>
 #### ¿Cuál es el propósito del atributo "key" en React y por qué es importante usarlo correctamente al renderizar listas de elementos?
 
 El propósito del atributo "key" en React es proporcionar una identificación única a cada elemento en una lista renderizada dinámicamente. Esto permite a React identificar qué elementos han cambiado, añadido o eliminado de la lista cuando se realiza una actualización.
@@ -2661,8 +2743,10 @@ Ejemplo de cómo utilizar el atributo "key" en React:
 
 
 
+<a id="experto"></a>
 ### Experto
 
+<a id="es-react-una-biblioteca-o-un-framework-por-que"></a>
 #### ¿Es React una biblioteca o un framework? ¿Por qué?
 
 Existe una fina línea hoy en día entre qué es una biblioteca o un framework. Oficialmente, React se autodenomina como biblioteca. Esto es porque para poder crear una aplicación completa, necesitas usar otras bibliotecas.
@@ -2681,6 +2765,7 @@ Por ejemplo, **Next.js se podría considerar un framework de React** porque incl
 
 ---
 
+<a id="para-que-sirve-el-hook-useimperativehandle"></a>
 #### ¿Para qué sirve el hook `useImperativeHandle`?
 
 Nos permite definir qué propiedades y métodos queremos que sean accesibles desde el componente padre.
@@ -2713,6 +2798,7 @@ Para que el componente padre pueda acceder al método `focus`, usamos el hook `u
 
 ---
 
+<a id="para-que-sirve-el-metodo-cloneelement-de-react"></a>
 #### ¿Para qué sirve el método `cloneElement` de React?
 
 Te permite clonar un elemento React y añadirle o modificar las props que recibe.
@@ -2743,6 +2829,7 @@ Puede ser útil para modificar un elemento que ya nos viene de un componente pad
 
 ---
 
+<a id="que-son-los-portales-en-react"></a>
 #### ¿Qué son los portales en React?
 
 Los portales nos permiten renderizar un componente en un nodo del DOM que no es hijo del componente que lo renderiza.
@@ -2771,6 +2858,7 @@ En este caso el modal se renderiza en el nodo `#modal` del DOM.
 
 ---
 
+<a id="por-que-strictmode-renderiza-dos-veces-la-aplicacion"></a>
 #### ¿Por qué `StrictMode` renderiza dos veces la aplicación?
 
 Cuando el modo `StrictMode` está activado, React monta los componentes dos veces (el estado y el DOM se preserva). Esto ayuda a encontrar efectos que necesitan una limpieza o expone problemas con *race conditions*.
@@ -2779,6 +2867,7 @@ Cuando el modo `StrictMode` está activado, React monta los componentes dos vece
 
 ---
 
+<a id="que-problemas-crees-que-pueden-aparecer-en-una-aplicacion-al-querer-visualizar-listas-de-milesmillones-de-datos"></a>
 #### ¿Qué problemas crees que pueden aparecer en una aplicación al querer visualizar listas de miles/millones de datos?
 
 - **Tiempo de respuesta del servidor:** Hacer peticiones de millones de datos no es, en general, una buena estrategia. Incluso en el mejor de los casos, en el que el servidor solo debe devolver los datos sin tratarlos, hay un coste asociado al *parseo* y *envío* de los mismos a través de la red. Llamadas con un tamaño desmesurado pueden incurrir en interfaces lentas, e incluso en *timeouts* en la respuesta.
@@ -2792,6 +2881,7 @@ Cuando el modo `StrictMode` está activado, React monta los componentes dos vece
 
 ---
 
+<a id="como-puedes-abortar-una-peticion-fetch-con-useeffect-en-react"></a>
 #### ¿Cómo puedes abortar una petición fetch con `useEffect` en React?
 
 Si quieres evitar que exista una *race condition* entre una petición asíncrona y que el componente se desmonte, puedes usar la API de `AbortController` para abortar la petición cuando lo necesites:
@@ -2839,6 +2929,7 @@ De esta forma evitamos que se produzca un error por parte de React de intentar a
 
 ---
 
+<a id="que-soluciones-implementarias-para-evitar-problemas-de-rendimiento-al-trabajar-con-listas-de-milesmillones-de-datos"></a>
 #### ¿Qué solución/es implementarías para evitar problemas de rendimiento al trabajar con listas de miles/millones de datos?
 
 ##### Pagination
@@ -2857,6 +2948,7 @@ Hay que tener en cuenta que cada caso de uso puede encontrar beneficios y/o perj
 
 ---
 
+<a id="que-es-el-hook-usedebugvalue"></a>
 #### ¿Qué es el hook `useDebugValue`?
 
 Nos permite mostrar un valor personalizado en la pestaña de *React DevTools* que nos permitirá depurar nuestro código.
@@ -2877,6 +2969,7 @@ Aunque es útil para depurar, no se recomienda usar este hook en producción.
 
 ---
 
+<a id="que-es-el-profiler-en-react"></a>
 #### ¿Qué es el `Profiler` en React?
 
 El `Profiler` es un componente que nos permite medir el tiempo que tarda en renderizarse un componente y sus hijos.
@@ -2904,6 +2997,7 @@ Esta información es muy útil para detectar componentes que toman mucho tiempo 
 
 ---
 
+<a id="como-puedes-acceder-al-evento-nativo-del-navegador-en-react"></a>
 #### ¿Cómo puedes acceder al evento nativo del navegador en React?
 
 React no expone el evento nativo del navegador. En su lugar, React crea un objeto sintético que se basa en el evento nativo del navegador llamado `SyntheticEvent`. Para acceder al evento nativo del navegador, debemos usar el atributo `nativeEvent`:
@@ -2916,6 +3010,7 @@ React no expone el evento nativo del navegador. En su lugar, React crea un objet
 
 ---
 
+<a id="como-puedes-registrar-un-evento-en-la-fase-de-captura-en-react"></a>
 #### ¿Cómo puedes registrar un evento en la fase de captura en React?
 
 En React, los eventos se registran en la fase de burbuja por defecto. Para registrar un evento en la fase de captura, debemos añadir `Capture` al nombre del evento:
@@ -2928,6 +3023,7 @@ En React, los eventos se registran en la fase de burbuja por defecto. Para regis
 
 ---
 
+<a id="como-puedes-mejorar-el-rendimiento-del-server-side-rendering-en-react-para-evitar-que-bloquee-el-hilo-principal"></a>
 #### ¿Cómo puedes mejorar el rendimiento del Server Side Rendering en React para evitar que bloquee el hilo principal?
 
 Aunque puedes usar el método `renderToString` para renderizar el HTML en el servidor, este método es síncrono y bloquea el hilo principal. Para evitar que bloquee el hilo principal, debemos usar el método `renderToPipeableStream`:
@@ -2971,6 +3067,7 @@ Aunque puedes usar el método `renderToString` para renderizar el HTML en el ser
 
 ---
 
+<a id="que-diferencia-hay-entre-rendertostaticnodestream-y-rendertopipeablestream"></a>
 #### ¿Qué diferencia hay entre `renderToStaticNodeStream()` y `renderToPipeableStream()`?
 
 `renderToStaticNodeStream()` devuelve un stream de nodos estáticos, esto significa que no añade atributos extras para el DOM que React usa internamente para poder lograr la hidratación del HTML en el cliente. Esto significa que no podrás hacer el HTML interactivo en el cliente, pero puede ser útil para páginas totalmente estáticas.
@@ -2981,6 +3078,7 @@ Aunque puedes usar el método `renderToString` para renderizar el HTML en el ser
 
 ---
 
+<a id="para-que-sirve-el-hook-usedeferredvalue"></a>
 #### ¿Para qué sirve el hook `useDeferredValue`?
 
 El hook `useDeferredValue` nos permite renderizar un valor con una prioridad baja. Esto es útil para renderizar un valor que no es crítico para la interacción del usuario.
@@ -3004,6 +3102,7 @@ El hook `useDeferredValue` nos permite renderizar un valor con una prioridad baj
 
 ---
 
+<a id="para-que-sirve-el-metodo-rendertoreadablestream"></a>
 #### ¿Para qué sirve el método `renderToReadableStream()`?
 
 Este método es similar a `renderToNodeStream`, pero está pensado para entornos que soporten Web Streams como `Deno`.
@@ -3051,6 +3150,7 @@ Un ejemplo de uso sería el siguiente:
 
 ---
 
+<a id="como-puedo-hacer-testing-de-un-componente"></a>
 ### ¿Cómo puedo hacer testing de un componente?
 
 Para hacer testing de un componente, puedes usar la función `render` de la librería `@testing-library/react`. Esta función nos permite renderizar un componente y obtener el resultado.
@@ -3080,6 +3180,7 @@ Para hacer testing de un componente, puedes usar la función `render` de la libr
 
 ---
 
+<a id="como-puedo-hacer-testing-de-un-hook"></a>
 ### ¿Cómo puedo hacer testing de un hook?
 
 Para hacer testing de un hook, puedes usar la función `renderHook` de la librería `@testing-library/react-hooks`. Esta función nos permite renderizar un hook y obtener el resultado.
@@ -3106,6 +3207,7 @@ Para hacer testing de un hook, puedes usar la función `renderHook` de la librer
 
 ---
 
+<a id="que-es-flux"></a>
 #### ¿Qué es Flux?
 
 *Flux* es un patrón de arquitectura de aplicaciones que se basa en un unidireccional de datos. En este patrón, los datos fluyen en una sola dirección: de las vistas a los stores.
@@ -3118,8 +3220,10 @@ Esta arquitectura fue creada por Facebook para manejar la complejidad de sus apl
 
 ---
 
+<a id="errores-tipicos-en-react"></a>
 ### Errores Típicos en React
 
+<a id="que-quiere-decir-warning-each-child-in-a-list-should-have-a-unique-key-prop"></a>
 #### ¿Qué quiere decir: Warning: Each child in a list should have a unique key prop?
 
 Es un error bastante común en React y que puede parecernos un poco extraño si estamos empezando a aprender esta tecnología. Por suerte, es bastante sencillo de solucionar.
@@ -3130,14 +3234,15 @@ De esta manera, React utiliza esta información para **identificar las diferenci
 
 Recomendamos revisar las siguientes secciones:
 
-- [¿Qué es el renderizado de listas en React?](/qué-es-el-renderizado-de-listas-en-react)
+- [¿Qué es el renderizado de listas en React?](/que-es-el-renderizado-de-listas-en-react)
 
-- [¿Por qué puede ser mala práctica usar el ´index´ como key en un listado de React?](/por-qué-puede-ser-mala-práctica-usar-el-index-como-key-en-un-listado-de-react)
+- [¿Por qué puede ser mala práctica usar el ´index´ como key en un listado de React?](/por-que-puede-ser-mala-practica-usar-el-index-como-key-en-un-listado-de-react)
 
 
 
 ---
 
+<a id="react-hook-usexxx-is-called-conditionally-react-hooks-must-be-called-in-the-exact-same-order-in-every-component-render"></a>
 #### React Hook useXXX is called conditionally. React Hooks must be called in the exact same order in every component render
 
 Una de las reglas de los hooks de React es que deben llamarse en el mismo orden en cada renderizado. React lo necesita para saber en qué orden se llaman los hooks y así mantener el estado de los mismos internamente. Por ello, los hooks no pueden usarse dentro de una condición `if`, ni un loop, ni tampoco dentro de una función anónima. Siempre deben estar en el nivel superior de la función.
@@ -3188,12 +3293,13 @@ Para arreglar este error, como hemos comentado antes, debes asegurarte de que lo
 
 Recomendamos revisar las siguientes secciones:
 
-- [¿Cuáles son las reglas de los hooks en React?](/cuáles-son-las-reglas-de-los-hooks-en-react)
+- [¿Cuáles son las reglas de los hooks en React?](/cuales-son-las-reglas-de-los-hooks-en-react)
 
 
 
 ---
 
+<a id="cant-perform-a-react-state-update-on-an-unmounted-component"></a>
 #### Can’t perform a React state update on an unmounted component
 
 Este error se produce cuando intentamos actualizar el estado de un componente que ya no está montado. Esto puede ocurrir cuando el componente se desmonta antes de que se complete una petición asíncrona, por ejemplo:
@@ -3287,6 +3393,7 @@ Sólo ten en cuenta la compatibilidad de `AbortController` en los navegadores. E
 
 ---
 
+<a id="too-many-re-renders-react-limits-the-number-of-renders-to-prevent-an-infinite-loop"></a>
 #### Too many re-renders. React limits the number of renders to prevent an infinite loop
 
 Este error indica que algo dentro de nuestro componente está generando muchos pintados que pueden desembocar en un *loop* (bucle) infinito. Algunas de las razones por las que puede aparecer este error son las siguientes:
@@ -3377,16 +3484,17 @@ Para solucionarlo, podemos hacer lo siguiente:
 
 Estas son solo algunas de las posibles causas que podemos encontrar cuando nos topamos con este mensaje de error en el código. Si quieres complementar esta información, te recomendamos revisar las siguientes secciones:
 
-- [¿Qué es el estado en React?](/qué-es-el-estado-en-react)
-- [¿Qué son los hooks?](/qué-son-los-hooks)
-- [¿Qué hace el hook useState?](/qué-hace-el-hook-usestate)
-- [¿Qué hace el hook useEffect?](/qué-hace-el-hook-useeffect)
-- [¿Cuáles son las reglas de los hooks en React?](/cuáles-son-las-reglas-de-los-hooks-en-react)
+- [¿Qué es el estado en React?](/que-es-el-estado-en-react)
+- [¿Qué son los hooks?](/que-son-los-hooks)
+- [¿Qué hace el hook useState?](/que-hace-el-hook-usestate)
+- [¿Qué hace el hook useEffect?](/que-hace-el-hook-useeffect)
+- [¿Cuáles son las reglas de los hooks en React?](/cuales-son-las-reglas-de-los-hooks-en-react)
 
 
 
 ---
 
+<a id="que-diferencia-existe-entre-shadow-dom-y-virtual-dom"></a>
 #### ¿Qué diferencia existe entre Shadow DOM y Virtual DOM?
 
 El **Shadow DOM** es una API del navegador que nos permite crear un árbol de nodos DOM independiente dentro de un elemento del DOM. Esto nos permite crear componentes que no interfieran con el resto de la aplicación. Se usa especialmente con Web Components.
@@ -3397,6 +3505,7 @@ El **Virtual DOM** es una representación del DOM en memoria. Esta representaci�
 
 ---
 
+<a id="que-es-el-binding"></a>
 #### ¿Qué es el Binding?
 
 En React, el **Binding** se refiere a la forma en que se relaciona y sincroniza el **estado** *(state)* de un componente con su **vista** *(render)*. El estado de un componente es un objeto que contiene información que puede ser utilizada para determinar cómo se debe mostrar el componente. Existen **dos** tipos de binding en React: **One-Way Binding** y **Two-Way Binding**.

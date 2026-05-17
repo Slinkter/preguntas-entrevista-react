@@ -2,8 +2,6 @@ import { fetchPost, listPosts } from '@/shared/lib/posts.js'
 import { CornellTemplate } from '@/app_views/post/ui/CornellTemplate'
 import './HighlightCode.css'
 
-export const runtime = 'edge'
-
 export async function generateStaticParams () {
   return listPosts()
 }

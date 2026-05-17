@@ -6,9 +6,7 @@ import debounce from 'just-debounce-it'
 import Link from 'next/link'
 import { Combobox } from '@headlessui/react'
 
-import { ReactLogo } from '@/shared/ui/ReactLogo/ReactLogo'
 import { SearchIcon } from '@/shared/ui/SearchIcon/SearchIcon'
-import { Title } from '@/shared/ui/Title/Title'
 import { ThemeToggle } from '@/features/theme/ui/ThemeToggle/ThemeToggle'
 
 import { useEventListener } from '@/shared/lib/useEventListener'
@@ -18,9 +16,7 @@ export function Header () {
   const pathname = usePathname()
   const [read, setRead] = useState(0)
   const [results, setResults] = useState([])
-  const router = useRouter()
-
-  const isHome = pathname === '/'
+  const { push } = useRouter()
 
   const debouncedHandleChange = useMemo(
     () => debounce((event) => {
@@ -34,8 +30,10 @@ export function Header () {
   )
 
   const handlerStorageListener = useCallback((event) => {
-    if (event.key === 'read') {
-      setRead(JSON.parse(event.newValue).length)
+    if (event.key === 'read:v1') {
+      try {
+        setRead(JSON.parse(event.newValue).length)
+      } catch (e) {}
     }
   }, [])
 
@@ -49,91 +47,89 @@ export function Header () {
   }, [pathname])
 
   useEffect(() => {
-    const readStorage = JSON.parse(localStorage.getItem('read')) || []
-    setRead(readStorage.length)
+    const stored = localStorage.getItem('read:v1')
+    if (stored) {
+      try {
+        setRead(JSON.parse(stored).length)
+      } catch (e) {}
+    }
   }, [])
 
   const handleSelect = (result) => {
-    if (result) router.push(`/${result.id}/#content`)
+    if (result) push(`/${result.id}/#content`)
   }
 
   return (
-    <header className='pt-16 pb-8'>
-
-      {/* Top bar - global */}
-      <div className='flex flex-wrap items-center justify-between gap-4 mb-8'>
-        <div className='flex items-center gap-3'>
+    <header className='py-8 md:py-12'>
+      <div className='flex items-center justify-between mb-8'>
+        <div className='flex items-center gap-6'>
+          <Link href='/' className='text-xl font-bold tracking-tighter text-zinc-900 dark:text-white'>
+            REACT.WIKI
+          </Link>
+          <div className='h-4 w-px bg-zinc-200 dark:bg-zinc-800' />
           <ThemeToggle />
         </div>
-        <div className='flex items-center gap-4'>
-          <button className='flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 dark:bg-dark-card text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors'>
-            <svg className='w-4 h-4' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
-              <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z' />
-            </svg>
-            <span>{read}/{counter.total} leídas</span>
-          </button>
+
+        <div className='hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-bold text-zinc-500'>
+          <span className='text-indigo-600 dark:text-indigo-400'>{read}</span>
+          <span className='opacity-50'>/</span>
+          <span>{counter.total} PROGRESADO</span>
         </div>
       </div>
 
-      {/* Navigation & Title section - Only when NOT on Home */}
-      {!isHome && (
-        <div className='mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4'>
-          <Link
-            href='/'
-            className='inline-flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-accent-primary transition-colors font-semibold'
-          >
-            <svg className='w-4 h-4' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
-              <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M10 19l-7-7m0 0l7-7m-7 7h18' />
-            </svg>
-            Volver al inicio
-          </Link>
-
-          <div className='flex items-center gap-4'>
-            <Title isHome={isHome} />
-            <ReactLogo animated={false} size='small' />
-          </div>
-        </div>
-      )}
-
-      {/* Search */}
       <Combobox as='form' className='relative' onChange={handleSelect} onSubmit={e => e.preventDefault()} nullable>
-        <label className='relative w-full'>
-          <div className='absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500'>
-            <SearchIcon className='w-5 h-5' />
+        <div className='relative group'>
+          <div className='absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 group-focus-within:text-indigo-500 transition-colors'>
+            <SearchIcon size={20} />
           </div>
           <Combobox.Input
-            autoFocus={isHome}
-            className={`w-full py-4 pl-12 pr-4 text-lg bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl outline-none transition-all duration-200 placeholder:text-slate-400 dark:placeholder:text-slate-500
-              hover:border-slate-300 dark:hover:border-slate-600
-              focus:border-accent-primary dark:focus:border-accent-primary
-              focus:shadow-glow ${results.length > 0 ? 'rounded-b-none border-b-0' : ''}`}
+            className={`w-full py-4 pl-12 pr-4 text-base bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl outline-none transition-all duration-200 placeholder:text-zinc-500
+              focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500
+              ${results.length > 0 ? 'rounded-b-none' : ''}`}
             onChange={debouncedHandleChange}
-            placeholder='Busca tu pregunta sobre React...'
+            placeholder='Buscar temas, conceptos o preguntas...'
             type='search'
             displayValue={(element) => element?.text}
           />
-        </label>
+        </div>
 
         {results.length > 0 && (
-          <Combobox.Options className='absolute z-20 w-full bg-white dark:bg-dark-card border border-t-0 border-slate-200 dark:border-dark-border rounded-b-2xl shadow-lg overflow-hidden'>
+          <Combobox.Options className='absolute z-50 w-full mt-0 bg-white dark:bg-zinc-900 border border-t-0 border-zinc-200 dark:border-zinc-800 rounded-b-xl shadow-2xl overflow-hidden max-h-96 overflow-y-auto'>
             {results.map(result => {
               const { item, matches } = result
               const { id, text } = item
-              const [{ indices }] = matches
 
-              const [bestMatch] = indices.sort((a, b) => (b[1] - b[0]) - (a[1] - a[0]))
-              const html = text.slice(0, bestMatch[0]) +
-                '<span class="bg-yellow-200 dark:bg-yellow-500/30 text-yellow-900 dark:text-yellow-200">' +
-                text.slice(bestMatch[0], bestMatch[1] + 1) + '</span>' +
-                text.slice(bestMatch[1] + 1)
+              // More efficient best match calculation O(n)
+              let bestIndices = null
+              if (matches?.[0]?.indices) {
+                let maxLen = -1
+                for (const [start, end] of matches[0].indices) {
+                  const len = end - start
+                  if (len > maxLen) {
+                    maxLen = len
+                    bestIndices = [start, end]
+                  }
+                }
+              }
+
+              let html = text
+              if (bestIndices) {
+                html = text.slice(0, bestIndices[0]) +
+                  '<span class="bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 font-bold">' +
+                  text.slice(bestIndices[0], bestIndices[1] + 1) + '</span>' +
+                  text.slice(bestIndices[1] + 1)
+              }
 
               return (
                 <Combobox.Option
                   key={id}
                   value={{ id, text }}
-                  className={({ active }) => `block p-4 cursor-pointer transition-colors ${active ? 'bg-slate-50 dark:bg-slate-800/50' : ''}`}
+                  className={({ active }) => `block p-4 cursor-pointer transition-colors border-b border-zinc-50 dark:border-zinc-800/50 last:border-0 ${active ? 'bg-zinc-50 dark:bg-zinc-800' : ''}`}
                 >
-                  <span dangerouslySetInnerHTML={{ __html: html }} />
+                  <div className='flex items-center gap-3'>
+                    <div className='size-1.5 rounded-full bg-indigo-500 shrink-0' />
+                    <span className='text-sm font-medium text-zinc-700 dark:text-zinc-300' dangerouslySetInnerHTML={{ __html: html }} />
+                  </div>
                 </Combobox.Option>
               )
             })}

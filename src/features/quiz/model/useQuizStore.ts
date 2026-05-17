@@ -6,7 +6,7 @@ interface QuizState {
   isFinished: boolean;
   userAnswers: number[];
   selectedOption: number | null;
-  setAnswer: (questionIndex: number, answerIndex: number) => void;
+  setAnswer: (questionIndex: number, answerIndex: number, correctAnswer: number) => void;
   setSelectedOption: (index: number | null) => void;
   nextQuestion: () => void;
   resetQuiz: () => void;

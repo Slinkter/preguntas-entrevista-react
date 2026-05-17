@@ -1,19 +1,20 @@
 # Project Overview: Preguntas de Entrevista para React
 
-This project is a comprehensive wiki/guide for React interview questions, designed to take developers from zero to expert. It is built as a **Next.js 14** application (using the **App Router**) and is written primarily in Spanish.
+This project is a high-quality, comprehensive wiki/guide for React interview questions, designed for professional developers. It is built as a **Next.js 14** application (using the **App Router**) and follows a minimalist, documentation-style aesthetic.
 
 The project follows a "Content-as-Code" approach where the primary source of truth is the `README.md` file. This file is parsed and converted into a set of JSON files during the build process to enable fast, dynamic rendering and search capabilities.
 
 ## Key Technologies
 - **Framework:** Next.js 14 (App Router, Edge Runtime for dynamic posts)
 - **Library:** React 18
-- **Styling:** Tailwind CSS
-- **Animations:** Framer Motion
+- **Styling:** Tailwind CSS (Minimalist Zinc/Indigo theme)
+- **Animations:** Framer Motion (Subtle transitions only)
 - **Content Processing:** 
   - **Marked:** Markdown parsing.
-  - **PrismJS:** Syntax highlighting (applied during the build phase).
+  - **PrismJS:** Syntax highlighting (Professional documentation theme).
   - **@sindresorhus/slugify:** Generating URL-friendly IDs.
 - **Search:** Fuse.js for client-side search functionality.
+- **State Management:** Zustand (for Quiz logic)
 - **Package Manager:** pnpm
 
 ## Building and Running
@@ -37,26 +38,23 @@ pnpm lint           # Next.js and ESLint check
 pnpm markdown:lint  # Markdown-specific linting (markdownlint)
 ```
 
-## Project Structure & Architecture
+## Project Structure & Architecture (FSD)
+
+The project follows the **Feature-Sliced Design (FSD)** architectural pattern:
 
 - **`README.md`**: The master source file containing all interview questions and answers.
-- **`scripts/markdownToJson.mjs`**: A build script that:
-  - Parses `README.md` and splits it by level (Principiante, Intermedio, Avanzado, etc.).
-  - Applies syntax highlighting to code blocks using PrismJS.
-  - Generates individual JSON files for each question in `public/content/` (and duplicates in `public/` root for legacy support).
-  - Generates `index.json` and `counter.json` for navigation and metadata.
-- **`app/`**: Contains the Next.js App Router logic.
-  - `page.tsx`: The landing page showcasing top questions and the full list.
-  - `[post]/page.js`: Dynamic route that renders individual questions. Uses `runtime = 'edge'` for performance.
-  - `components/`: Reusable React components (Card, Pill, ThemeToggle, etc.).
-- **`utils/posts.js`**: Helper functions to load and navigate through the generated JSON content.
-- **`context/` & `provider/`**: Implementation of a theme toggle (Dark/Light mode) using React Context.
+- **`app/`**: Next.js App Router root. Contains the main pages and global layout/styles.
+- **`src/app_views/`**: Page-level compositions (e.g., `CornellTemplate`).
+- **`src/widgets/`**: Complex UI components (Header, Footer).
+- **`src/features/`**: Interactive user-facing logic (Quiz, Theme Toggle).
+- **`src/entities/`**: Domain-specific logic and models (Post types).
+- **`src/shared/`**: Reusable infrastructure (Constants, Hooks, Model, UI primitives).
+- **`scripts/markdownToJson.mjs`**: Content transformation pipeline.
 
 ## Development Conventions
 
-- **Content Updates:** **Always update `README.md`** for any changes to questions or answers. Do not edit JSON files in `public/` directly as they are overwritten during the build process.
-- **Coding Style:** Adheres to the `standard` JavaScript style guide.
-- **Styling:** Use Tailwind CSS for all styling needs. Custom CSS is minimal (e.g., `globals.css`, `HighlightCode.css`).
-- **Dynamic Routes:** Dynamic pages are pre-generated using `generateStaticParams` but also use the `edge` runtime for fast global delivery if not static.
-- **Accessibility:** Uses `@headlessui/react` and `useId` for accessible UI components.
-- **Images:** Static assets are stored in `public/`.
+- **Content Updates:** **Always update `README.md`** for any changes to questions or answers. JSON files in `public/content/` are automatically generated.
+- **Minimalist UX:** Avoid adding unnecessary decorative elements. Focus on content clarity, readability, and performance.
+- **Clean Architecture:** Adhere to FSD principles. Keep business logic outside of shared UI components.
+- **TypeScript:** Ensure all new components and logic are strictly typed.
+- **Responsive Design:** Every view must be fully optimized for mobile and desktop reading.
