@@ -10,9 +10,21 @@ export const ThemeProvider = ({ children }) => {
     setMounted(true)
   }, [])
 
-  if (mounted) {
-    return <div className={theme}>{children}</div>
-  }
+  useEffect(() => {
+    if (mounted) {
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark')
+      } else {
+        document.documentElement.classList.remove('dark')
+      }
+    }
+  }, [theme, mounted])
+
+  return (
+    <div className={mounted ? theme : 'light'}>
+      {children}
+    </div>
+  )
 }
 
 export default ThemeProvider

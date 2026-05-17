@@ -1,11 +1,7 @@
 {
   "name": "preguntas-entrevista-react",
   "version": "1.0.1",
-  "description": "",
   "private": true,
-  "engines": {
-    "node": "20.x"
-  },
   "scripts": {
     "markdown:lint": "node scripts/lint.mjs",
     "dev": "next dev",
@@ -13,14 +9,6 @@
     "start": "next start",
     "lint": "next lint"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/midudev/preguntas-entrevista-react.git"
-  },
-  "bugs": {
-    "url": "https://github.com/midudev/preguntas-entrevista-react/issues"
-  },
-  "homepage": "https://github.com/midudev/preguntas-entrevista-react#readme",
   "devDependencies": {
     "@types/node": "22.5.3",
     "@types/react": "18.3.5",
@@ -36,7 +24,6 @@
   "dependencies": {
     "@headlessui/react": "2.1.4",
     "@sindresorhus/slugify": "2.2.1",
-    "@vercel/og": "0.6.2",
     "framer-motion": "11.4.0",
     "fs-extra": "11.2.0",
     "fuse.js": "7.0.0",
@@ -47,7 +34,6 @@
     "prismjs": "1.29.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
-    "react-github-btn": "1.4.0",
     "zustand": "5.0.1"
   }
 }

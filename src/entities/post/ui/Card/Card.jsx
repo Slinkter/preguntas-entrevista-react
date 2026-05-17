@@ -11,7 +11,7 @@ export function Card ({ title, excerpt, slug, level }) {
       whileTap={{ scale: 0.98 }}
       className='h-full'
     >
-      <Link 
+      <Link
         className='relative block h-full p-6 rounded-2xl card-interactive glass'
         href={slug}
       >
@@ -29,8 +29,10 @@ export function Card ({ title, excerpt, slug, level }) {
             <span className='text-sm font-semibold text-accent-primary'>
               Leer más
             </span>
-            <svg className='w-5 h-5 text-accent-primary transition-transform duration-200 group-hover:translate-x-1' 
-                 fill='none' viewBox='0 0 24 24' stroke='currentColor'>
+            <svg
+              className='w-5 h-5 text-accent-primary transition-transform duration-200 group-hover:translate-x-1'
+              fill='none' viewBox='0 0 24 24' stroke='currentColor'
+            >
               <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M9 5l7 7-7 7' />
             </svg>
           </div>

@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -5,90 +7,78 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, sans-serif;
   }
 
   body {
     @apply antialiased;
     min-height: 100vh;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  code, pre, kbd, samp {
+    font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
   }
 
   ::selection {
-    @apply bg-indigo-500/50 text-white;
+    @apply bg-indigo-500/40 text-white;
   }
 }
 
 @layer components {
-  /* Kids fun animations */
-  .animate-bounce-in {
-    animation: bounceIn 0.6s ease-out;
+
+  /* ─── Level tokens ───────────────────────────────────────── */
+  .level-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase;
   }
-  
-  @keyframes bounceIn {
-    0% { transform: scale(0); opacity: 0; }
-    50% { transform: scale(1.1); }
-    100% { transform: scale(1); opacity: 1; }
+  .level-principiante {
+    @apply bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/50;
   }
-  
-  .animate-wiggle-slow {
-    animation: wiggle 3s ease-in-out infinite;
+  .level-intermedio {
+    @apply bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-400 border border-blue-200 dark:border-blue-800/50;
   }
-  
-  @keyframes wiggle {
-    0%, 100% { transform: rotate(-5deg); }
-    50% { transform: rotate(5deg); }
+  .level-experto {
+    @apply bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-400 border border-purple-200 dark:border-purple-800/50;
   }
-  
-  /* Confetti effect */
-  .confetti {
+  .level-errores {
+    @apply bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400 border border-amber-200 dark:border-amber-800/50;
+  }
+
+  /* ─── Sidebar strip accent by level ─────────────────────── */
+  .accent-principiante { @apply bg-emerald-500; }
+  .accent-intermedio   { @apply bg-blue-500; }
+  .accent-experto      { @apply bg-purple-500; }
+  .accent-errores      { @apply bg-amber-500; }
+
+  /* ─── Reading progress bar ───────────────────────────────── */
+  .reading-progress {
     position: fixed;
-    width: 10px;
-    height: 10px;
-    animation: confettiFall 3s ease-in-out infinite;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #22c55e, #3b82f6, #a855f7);
+    z-index: 9999;
+    transform-origin: left;
+    transition: width 0.1s linear;
   }
-  
-  @keyframes confettiFall {
-    0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+
+  /* ─── Cornell layout helpers ─────────────────────────────── */
+  .cornell-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    grid-template-rows: 1fr auto;
+    min-height: 500px;
   }
-  
-  /* Fun button styles */
-  .btn-kids {
-    @apply relative overflow-hidden px-6 py-3 rounded-2xl font-black text-white;
-    @apply transition-all duration-300;
-    @apply before:absolute before:inset-0 before:bg-white/20 before:scale-0 before:transition-transform before:duration-300;
-    @apply hover:before:scale-100;
+
+  @media (max-width: 768px) {
+    .cornell-grid {
+      grid-template-columns: 1fr;
+    }
   }
-  
-  .btn-kids-coral {
-    @apply bg-gradient-to-r from-kids-coral to-kids-rocket;
-    @apply shadow-bounce hover:shadow-float;
-  }
-  
-  .btn-kids-mint {
-    @apply bg-gradient-to-r from-kids-mint to-kids-sky;
-    @apply shadow-bounce hover:shadow-float;
-  }
-  
-  .btn-kids-sunshine {
-    @apply bg-gradient-to-r from-kids-sunshine to-kids-peach text-gray-800;
-    @apply shadow-bounce hover:shadow-float;
-  }
-  
-  /* Card styles */
-  .card-kids {
-    @apply bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-3xl p-6;
-    @apply shadow-bounce hover:shadow-float transition-all duration-300;
-    @apply border-4 border-transparent hover:border-kids-lavender;
-  }
-  
-  .card-kids-interactive {
-    @apply cursor-pointer;
-    @apply hover:scale-105 hover:-translate-y-2;
-  }
-  
-  /* Glassmorphism */
+
+  /* ─── Glassmorphism ──────────────────────────────────────── */
   .glass {
-    @apply bg-white/80 dark:bg-dark-card/80 backdrop-blur-xl border border-light-border dark:border-dark-border;
+    @apply bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-white/60 dark:border-slate-700/60;
     @apply shadow-soft-lg;
   }
 
@@ -96,16 +86,20 @@
     @apply bg-white/50 dark:bg-white/5 backdrop-blur-md border border-transparent;
   }
 
-  /* Neon effects */
-  .neon-border {
-    @apply border-neon-green/50 shadow-neon;
+  .glass-dark {
+    @apply bg-slate-950/90 backdrop-blur-xl border-r border-slate-800;
   }
 
+  /* ─── Neon effects (Sidebar) ─────────────────────────────── */
   .neon-text {
-    @apply text-neon-green drop-shadow-[0_0_8px_rgba(0,255,157,0.5)];
+    @apply text-emerald-400 drop-shadow-[0_0_8px_rgba(34,197,94,0.5)];
   }
 
-  /* Cards con mejor diseño */
+  .neon-border {
+    @apply border-emerald-500/50 shadow-[0_0_10px_rgba(34,197,94,0.3)];
+  }
+
+  /* ─── Cards ──────────────────────────────────────────────── */
   .card-interactive {
     @apply relative overflow-hidden;
     @apply transition-all duration-300 ease-out;
@@ -122,95 +116,87 @@
     @apply opacity-100;
   }
 
-  /* Botones */
+  /* ─── Buttons ────────────────────────────────────────────── */
   .btn-primary {
     @apply px-6 py-3 rounded-xl font-semibold;
-    @apply bg-gradient-to-r from-accent-primary to-accent-secondary;
+    @apply bg-gradient-to-r from-blue-600 to-indigo-600;
     @apply text-white shadow-lg;
-    @apply hover:shadow-glow hover:scale-[1.02] active:scale-[0.98];
+    @apply hover:shadow-[0_0_20px_rgba(99,102,241,0.4)] hover:scale-[1.02] active:scale-[0.98];
     @apply transition-all duration-200;
   }
 
   .btn-secondary {
     @apply px-5 py-2.5 rounded-lg font-medium;
-    @apply bg-slate-100 dark:bg-dark-card;
+    @apply bg-slate-100 dark:bg-slate-800;
     @apply text-slate-700 dark:text-slate-200;
-    @apply border border-slate-200 dark:border-dark-border;
-    @apply hover:border-accent-primary/50 hover:text-accent-primary;
+    @apply border border-slate-200 dark:border-slate-700;
+    @apply hover:border-blue-400/50 hover:text-blue-600;
     @apply transition-all duration-200;
   }
 
-  /* Tags/Niveles */
-  .level-badge {
-    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
-    @apply transition-all duration-200;
+  /* ─── Quiz step indicator ────────────────────────────────── */
+  .quiz-step-dot {
+    @apply w-2.5 h-2.5 rounded-full transition-all duration-300;
+  }
+  .quiz-step-dot-active {
+    @apply bg-blue-500 scale-125;
+  }
+  .quiz-step-dot-done {
+    @apply bg-emerald-500;
+  }
+  .quiz-step-dot-pending {
+    @apply bg-slate-200 dark:bg-slate-700;
   }
 
-  .level-easy {
-    @apply bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400;
+  /* ─── Concept highlight animation ────────────────────────── */
+  @keyframes highlightPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(59,130,246,0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(59,130,246,0); }
+  }
+  .concept-highlight {
+    animation: highlightPulse 1s ease-in-out 2;
   }
 
-  .level-medium {
-    @apply bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400;
+  /* ─── Fun kids styles kept for homepage ─────────────────── */
+  .animate-bounce-in { animation: bounceIn 0.6s ease-out; }
+  @keyframes bounceIn {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
   }
 
-  .level-hard {
-    @apply bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-400;
+  .btn-kids {
+    @apply relative overflow-hidden px-6 py-3 rounded-2xl font-black text-white;
+    @apply transition-all duration-300;
   }
-  
-  /* Fun backgrounds */
-  .bg-dots {
-    background-image: radial-gradient(circle, rgba(255,255,255,0.3) 2px, transparent 2px);
-    background-size: 30px 30px;
-  }
-  
-  .bg-zigzag {
-    background-image: linear-gradient(135deg, rgba(255,255,255,0.1) 25%, transparent 25%), 
-                      linear-gradient(225deg, rgba(255,255,255,0.1) 25%, transparent 25%), 
-                      linear-gradient(45deg, rgba(255,255,255,0.1) 25%, transparent 25%), 
-                      linear-gradient(315deg, rgba(255,255,255,0.1) 25%, transparent 25%);
-    background-size: 40px 40px;
-    background-position: 0 0, 20px 0, 20px -20px, 0 20px;
+
+  .card-kids {
+    @apply bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-3xl p-6;
+    @apply shadow-bounce hover:shadow-float transition-all duration-300;
   }
 }
 
 @layer utilities {
   /* Scrollbar */
-  ::-webkit-scrollbar {
-    width: 10px;
-  }
-
-  ::-webkit-scrollbar-track {
-    @apply bg-transparent;
-  }
-
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
   ::-webkit-scrollbar-thumb {
-    @apply bg-kids-lavender rounded-full;
-    @apply hover:bg-kids-sky transition-colors;
-  }
-  
-  .dark ::-webkit-scrollbar-thumb {
-    @apply bg-purple-600;
+    @apply bg-slate-300 dark:bg-slate-700 rounded-full;
+    @apply hover:bg-slate-400 dark:hover:bg-slate-600 transition-colors;
   }
 
-  /* Texto con gradiente */
+  /* Gradient text */
   .text-gradient {
-    @apply bg-gradient-to-r from-accent-primary via-accent-secondary to-neon-pink;
+    @apply bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600;
     @apply bg-clip-text text-transparent;
   }
-  
-  /* Text strokes for fun effects */
-  .text-stroke-white {
-    -webkit-text-stroke: 2px white;
-    color: transparent;
-  }
-  
+
+  /* Prose link suppression (no external links) */
+  .prose a[href^="http"]::after { display: none; }
+
   /* Animation delays */
   .animation-delay-100 { animation-delay: 100ms; }
   .animation-delay-200 { animation-delay: 200ms; }
   .animation-delay-300 { animation-delay: 300ms; }
-  .animation-delay-400 { animation-delay: 400ms; }
   .animation-delay-500 { animation-delay: 500ms; }
-  .animation-delay-700 { animation-delay: 700ms; }
-  .animation-delay-1000 { animation-delay: 1000ms; }
 }

@@ -2,19 +2,11 @@ import './globals.css'
 import { Space_Grotesk as SpaceGrotesk } from 'next/font/google'
 import { ThemeContextProvider } from '@/shared/model/ThemeContext'
 import { ThemeProvider } from '@/shared/ui/ThemeProvider'
-import { ThemeToggle } from '@/features/theme/ui/ThemeToggle/ThemeToggle'
+import { Header } from '@/widgets/header/ui/Header/Header'
 
 const spaceGrotesk = SpaceGrotesk({ weight: ['400', '700'], subsets: ['latin'] })
 
-const fetchGitHubStars = () => {
-  return fetch('https://api.github.com/repos/midudev/preguntas-entrevista-react')
-    .then(res => res.json())
-    .then(response => response.stargazers_count)
-}
-
 export default async function RootLayout ({ children }) {
-  const stars = await fetchGitHubStars()
-
   return (
     <html suppressHydrationWarning>
       <head>
@@ -31,19 +23,16 @@ export default async function RootLayout ({ children }) {
                   }
                 } catch (e) {}
               })();
-            `,
+            `
           }}
         />
       </head>
 
-      <body className={`${spaceGrotesk.className} overscroll-none min-h-screen transition-colors duration-300`}>
+      <body className={`${spaceGrotesk.className} overscroll-none min-h-screen bg-light-bg dark:bg-dark-bg text-zinc-900 dark:text-zinc-100 transition-colors duration-300`}>
         <ThemeContextProvider>
           <ThemeProvider>
-            {/* Theme Toggle - Fixed position */}
-            <div className='fixed top-4 right-4 z-50'>
-              <ThemeToggle />
-            </div>
-            <main className='min-h-screen'>
+            <main className='min-h-screen max-w-6xl mx-auto px-6'>
+              <Header />
               {children}
             </main>
           </ThemeProvider>

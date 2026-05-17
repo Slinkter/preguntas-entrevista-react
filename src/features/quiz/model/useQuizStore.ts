@@ -5,7 +5,9 @@ interface QuizState {
   score: number;
   isFinished: boolean;
   userAnswers: number[];
+  selectedOption: number | null;
   setAnswer: (questionIndex: number, answerIndex: number) => void;
+  setSelectedOption: (index: number | null) => void;
   nextQuestion: () => void;
   resetQuiz: () => void;
   finishQuiz: () => void;
@@ -16,20 +18,26 @@ export const useQuizStore = create<QuizState>((set) => ({
   score: 0,
   isFinished: false,
   userAnswers: [],
+  selectedOption: null,
   setAnswer: (questionIndex, answerIndex) =>
-    set((state) => ({
-      userAnswers: [...state.userAnswers, answerIndex]
-    })),
+    set((state) => {
+      const newUserAnswers = [...state.userAnswers]
+      newUserAnswers[questionIndex] = answerIndex
+      return { userAnswers: newUserAnswers }
+    }),
+  setSelectedOption: (index) => set({ selectedOption: index }),
   nextQuestion: () =>
     set((state) => ({
-      currentQuestionIndex: state.currentQuestionIndex + 1
+      currentQuestionIndex: state.currentQuestionIndex + 1,
+      selectedOption: null
     })),
   resetQuiz: () =>
     set({
       currentQuestionIndex: 0,
       score: 0,
       isFinished: false,
-      userAnswers: []
+      userAnswers: [],
+      selectedOption: null
     }),
   finishQuiz: () => set({ isFinished: true })
 }))

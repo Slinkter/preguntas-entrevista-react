@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useState, useEffect } from 'react'
+import { useMemo, useState, useEffect, useCallback } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import debounce from 'just-debounce-it'
 import Link from 'next/link'
@@ -9,13 +9,12 @@ import { Combobox } from '@headlessui/react'
 import { ReactLogo } from '@/shared/ui/ReactLogo/ReactLogo'
 import { SearchIcon } from '@/shared/ui/SearchIcon/SearchIcon'
 import { Title } from '@/shared/ui/Title/Title'
-import { Stars } from '@/shared/ui/Stars/Stars'
 import { ThemeToggle } from '@/features/theme/ui/ThemeToggle/ThemeToggle'
 
 import { useEventListener } from '@/shared/lib/useEventListener'
 import counter from '@/../public/content/counter.json'
 
-export function Header ({ stars }) {
+export function Header () {
   const pathname = usePathname()
   const [read, setRead] = useState(0)
   const [results, setResults] = useState([])
@@ -23,8 +22,8 @@ export function Header ({ stars }) {
 
   const isHome = pathname === '/'
 
-  const debouncedHandleChange = useCallback(
-    debounce((event) => {
+  const debouncedHandleChange = useMemo(
+    () => debounce((event) => {
       fetch(`/api/search?q=${event.target.value}`)
         .then(res => res.json())
         .then(resultsFromApi => {
@@ -61,13 +60,12 @@ export function Header ({ stars }) {
   return (
     <header className='pt-16 pb-8'>
 
-      {/* Top bar - solo en home */}
-      {isHome && (
-        <div className='flex items-center justify-between mb-8'>
-          <div className='flex items-center gap-3'>
-            <ThemeToggle />
-            <Stars stars={stars} />
-          </div>
+      {/* Top bar - global */}
+      <div className='flex flex-wrap items-center justify-between gap-4 mb-8'>
+        <div className='flex items-center gap-3'>
+          <ThemeToggle />
+        </div>
+        <div className='flex items-center gap-4'>
           <button className='flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 dark:bg-dark-card text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors'>
             <svg className='w-4 h-4' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
               <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z' />
@@ -75,34 +73,27 @@ export function Header ({ stars }) {
             <span>{read}/{counter.total} leídas</span>
           </button>
         </div>
-      )}
+      </div>
 
-      {/* Title section */}
-      <div className={`mb-8 ${isHome ? 'flex items-center justify-between' : 'flex flex-col md:flex-row md:items-center md:justify-between gap-4'}`}>
-
-        {!isHome && (
-          <Link 
-            href='/' 
-            className='inline-flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-accent-primary transition-colors'
+      {/* Navigation & Title section - Only when NOT on Home */}
+      {!isHome && (
+        <div className='mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4'>
+          <Link
+            href='/'
+            className='inline-flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-accent-primary transition-colors font-semibold'
           >
             <svg className='w-4 h-4' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
               <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M10 19l-7-7m0 0l7-7m-7 7h18' />
             </svg>
             Volver al inicio
           </Link>
-        )}
 
-        <div className='flex items-center gap-4'>
-          <Title isHome={isHome} />
-          {!isHome && <ReactLogo animated={false} size='small' />}
-        </div>
-
-        {isHome && (
-          <div className='hidden lg:block'>
-            <ReactLogo />
+          <div className='flex items-center gap-4'>
+            <Title isHome={isHome} />
+            <ReactLogo animated={false} size='small' />
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Search */}
       <Combobox as='form' className='relative' onChange={handleSelect} onSubmit={e => e.preventDefault()} nullable>
@@ -131,14 +122,14 @@ export function Header ({ stars }) {
               const [{ indices }] = matches
 
               const [bestMatch] = indices.sort((a, b) => (b[1] - b[0]) - (a[1] - a[0]))
-              const html = text.slice(0, bestMatch[0]) + 
-                '<span class="bg-yellow-200 dark:bg-yellow-500/30 text-yellow-900 dark:text-yellow-200">' + 
-                text.slice(bestMatch[0], bestMatch[1] + 1) + '</span>' + 
+              const html = text.slice(0, bestMatch[0]) +
+                '<span class="bg-yellow-200 dark:bg-yellow-500/30 text-yellow-900 dark:text-yellow-200">' +
+                text.slice(bestMatch[0], bestMatch[1] + 1) + '</span>' +
                 text.slice(bestMatch[1] + 1)
 
               return (
-                <Combobox.Option 
-                  key={id} 
+                <Combobox.Option
+                  key={id}
                   value={{ id, text }}
                   className={({ active }) => `block p-4 cursor-pointer transition-colors ${active ? 'bg-slate-50 dark:bg-slate-800/50' : ''}`}
                 >
