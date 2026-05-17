@@ -81,7 +81,7 @@ export const CornellTemplate = ({ post }: CornellTemplateProps) => {
   }, [progress, markAsRead])
 
   return (
-    <div className='max-w-5xl mx-auto px-4 py-8 font-inter'>
+    <div className='max-w-5xl mx-auto px-3 sm:px-4 py-6 sm:py-8 font-inter'>
 
       {/* ── Reading Progress Bar ───────────────────────────── */}
       <div
@@ -97,18 +97,18 @@ export const CornellTemplate = ({ post }: CornellTemplateProps) => {
       <motion.nav
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
-        className='flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 mb-6 flex-wrap'
+        className='flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-4 sm:mb-6 flex-wrap'
         aria-label='Breadcrumb'
       >
         <Link href='/' className='hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium'>
           Inicio
         </Link>
-        <span>›</span>
+        <span className="text-slate-400">›</span>
         <span className={`level-badge ${levelClass}`}>
           {levelEmoji} {levelLabel}
         </span>
-        <span>›</span>
-        <span className='text-slate-700 dark:text-slate-300 font-medium truncate max-w-[280px]'>{title}</span>
+        <span className="text-slate-400">›</span>
+        <span className='text-slate-700 dark:text-slate-300 font-medium truncate max-w-[180px] sm:max-w-[280px]'>{title}</span>
       </motion.nav>
 
       {/* ── Cornell Header ──────────────────────────────────── */}
@@ -116,16 +116,16 @@ export const CornellTemplate = ({ post }: CornellTemplateProps) => {
         initial={{ opacity: 0, y: -16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className='mb-8'
+        className='mb-6 sm:mb-8'
       >
         {/* Level strip */}
-        <div className={`h-1.5 w-full rounded-full bg-gradient-to-r ${accentGradient} mb-6 opacity-80`} />
+        <div className={`h-1 sm:h-1.5 w-full rounded-full bg-gradient-to-r ${accentGradient} mb-4 sm:mb-6 opacity-80`} />
 
-        <div className='flex items-start justify-between gap-4 flex-wrap'>
-          <h1 className='text-3xl md:text-4xl font-black text-slate-900 dark:text-slate-50 leading-tight max-w-3xl'>
+        <div className='flex items-start justify-between gap-3 sm:gap-4 flex-wrap'>
+          <h1 className='text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 dark:text-slate-50 leading-tight max-w-3xl'>
             {title}
           </h1>
-          <span className={`level-badge ${levelClass} shrink-0 text-sm`}>
+          <span className={`level-badge ${levelClass} shrink-0 text-xs sm:text-sm`}>
             {levelEmoji} {levelLabel}
           </span>
         </div>
@@ -136,16 +136,16 @@ export const CornellTemplate = ({ post }: CornellTemplateProps) => {
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.1 }}
-        className='rounded-2xl overflow-hidden border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-lg mb-10'
+        className='rounded-2xl overflow-hidden border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-lg mb-8 sm:mb-10'
       >
         <div className='cornell-grid'>
 
           {/* Cue Column — Key Concepts */}
-          <aside className='border-r-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-5'>
-            <h2 className='text-[10px] uppercase font-black tracking-widest text-slate-400 dark:text-slate-500 mb-4'>
+          <aside className='border-r-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-4 sm:p-5'>
+            <h2 className='text-[10px] uppercase font-black tracking-widest text-slate-400 dark:text-slate-500 mb-3 sm:mb-4'>
               📌 Conceptos Clave
             </h2>
-            <div className='flex flex-col gap-2.5'>
+            <div className='flex flex-col gap-2'>
               {keyConcepts && keyConcepts.length > 0
                 ? keyConcepts.map((concept, index) => (
                   <motion.span
@@ -153,7 +153,7 @@ export const CornellTemplate = ({ post }: CornellTemplateProps) => {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.2 + index * 0.07 }}
                     key={index}
-                    className='text-sm font-semibold text-blue-800 dark:text-blue-300 bg-blue-50 dark:bg-blue-900/20 px-2.5 py-1.5 rounded-lg border border-blue-100 dark:border-blue-800/40 leading-snug'
+                    className='text-xs sm:text-sm font-semibold text-blue-800 dark:text-blue-300 bg-blue-50 dark:bg-blue-900/20 px-2 sm:px-2.5 py-1.5 rounded-lg border border-blue-100 dark:border-blue-800/40 leading-snug'
                   >
                     {concept}
                   </motion.span>
@@ -167,8 +167,8 @@ export const CornellTemplate = ({ post }: CornellTemplateProps) => {
           </aside>
 
           {/* Notes Column — Main Content */}
-          <main id='content' className='p-7 md:p-10 min-h-[400px] scroll-mt-24'>
-            <h2 className='text-[10px] uppercase font-black tracking-widest text-slate-400 dark:text-slate-500 mb-6'>
+          <main id='content' className='p-5 sm:p-7 md:p-10 min-h-[400px] scroll-mt-20 sm:scroll-mt-24'>
+            <h2 className='text-[10px] uppercase font-black tracking-widest text-slate-400 dark:text-slate-500 mb-4 sm:mb-6'>
               📝 Notas
             </h2>
             <article
@@ -189,11 +189,11 @@ export const CornellTemplate = ({ post }: CornellTemplateProps) => {
 
         {/* Summary Footer */}
         {summary && (
-          <footer className={`border-t-2 border-slate-200 dark:border-slate-700 p-6 bg-gradient-to-r ${accentGradient} text-white`}>
-            <h2 className='text-[10px] uppercase font-black tracking-widest text-white/70 mb-2'>
+          <footer className={`border-t-2 border-slate-200 dark:border-slate-700 p-4 sm:p-6 bg-gradient-to-r ${accentGradient} text-white`}>
+            <h2 className='text-[10px] uppercase font-black tracking-widest text-white/70 mb-1.5 sm:mb-2'>
               💡 Resumen
             </h2>
-            <p className='text-lg font-semibold leading-relaxed'>
+            <p className='text-base sm:text-lg font-semibold leading-relaxed'>
               {summary}
             </p>
           </footer>
@@ -201,7 +201,7 @@ export const CornellTemplate = ({ post }: CornellTemplateProps) => {
       </motion.div>
 
       {/* ── Interactive Features ─────────────────────────────── */}
-      <section className='space-y-10'>
+      <section className='space-y-8 sm:space-y-10'>
 
         {/* Concept Map */}
         {keyConcepts && keyConcepts.length > 0 && (
@@ -244,14 +244,14 @@ export const CornellTemplate = ({ post }: CornellTemplateProps) => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4 }}
-          className='mt-14 pt-8 border-t-2 border-slate-200 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-4'
+          className='mt-10 sm:mt-14 pt-6 sm:pt-8 border-t-2 border-slate-200 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4'
           aria-label='Navegación de preguntas'
         >
           {prev
             ? (
               <Link
                 href={`/${prev.id}#content`}
-                className='group flex flex-col gap-1 p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-600 bg-white dark:bg-slate-900 transition-all hover:shadow-md'
+                className='group flex flex-col gap-1 p-3 sm:p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-600 bg-white dark:bg-slate-900 transition-all hover:shadow-md'
               >
                 <span className='text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider flex items-center gap-1'>
                   ← Anterior
@@ -266,7 +266,7 @@ export const CornellTemplate = ({ post }: CornellTemplateProps) => {
           {next && (
             <Link
               href={`/${next.id}#content`}
-              className='group flex flex-col gap-1 p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-600 bg-white dark:bg-slate-900 transition-all hover:shadow-md sm:items-end text-left sm:text-right'
+              className='group flex flex-col gap-1 p-3 sm:p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-600 bg-white dark:bg-slate-900 transition-all hover:shadow-md sm:items-end text-left sm:text-right'
             >
               <span className='text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider flex items-center gap-1 sm:justify-end'>
                 Siguiente →
