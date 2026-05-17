@@ -177,9 +177,9 @@ function LevelCard ({ level, title, icon: Icon, color, count, delay, firstSlug }
       initial={{ opacity: 0, y: 50 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay, duration: 0.5 }}
-      whileHover={isEmpty ? {} : { scale: 1.05, y: -10 }}
-      whileTap={isEmpty ? {} : { scale: 0.95 }}
-      className={`p-6 rounded-3xl border-4 transition-all duration-300 relative ${
+      whileHover={isEmpty ? {} : { scale: 1.02, y: -5 }}
+      whileTap={isEmpty ? {} : { scale: 0.98 }}
+      className={`p-5 sm:p-6 md:p-8 rounded-3xl border-4 transition-all duration-300 relative ${
         isEmpty
           ? 'opacity-50 grayscale cursor-not-allowed border-slate-300 bg-slate-100 dark:bg-slate-800 dark:border-slate-700'
           : `cursor-pointer ${colorClasses[level]} ${bgClasses[level]}`
@@ -190,19 +190,19 @@ function LevelCard ({ level, title, icon: Icon, color, count, delay, firstSlug }
           Próximamente
         </div>
       )}
-      <div className={`flex justify-center mb-4 ${isEmpty ? 'text-slate-400' : iconColors[level]}`}>
-        <Icon size={64} strokeWidth={2.5} />
+      <div className={`flex justify-center mb-4 sm:mb-5 ${isEmpty ? 'text-slate-400' : iconColors[level]}`}>
+        <Icon size={48} sm={{ size: 56 }} md={{ size: 64 }} strokeWidth={2.5} className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16" />
       </div>
-      <h3 className='text-xl font-bold text-center mb-2 text-zinc-900 dark:text-white'>{title}</h3>
-      <p className='text-center text-sm font-semibold opacity-70 mb-4 text-zinc-800 dark:text-zinc-200'>
+      <h3 className='text-lg sm:text-xl font-bold text-center mb-2 sm:mb-3 text-zinc-900 dark:text-white'>{title}</h3>
+      <p className='text-center text-sm font-semibold opacity-70 mb-4 sm:mb-5 text-zinc-800 dark:text-zinc-200'>
         {count} preguntas
       </p>
       {!isEmpty && (
         <m.div
-          className='size-10 mx-auto rounded-full bg-white flex items-center justify-center shadow-lg text-zinc-900'
+          className='w-10 h-10 sm:w-12 sm:h-12 mx-auto rounded-full bg-white flex items-center justify-center shadow-lg text-zinc-900'
           whileTap={{ scale: 0.9 }}
         >
-          <Play size={20} fill='currentColor' className='ml-1' />
+          <Play size={18} sm={{ size: 20 }} fill='currentColor' className="ml-0.5 sm:ml-1 w-4 h-4 sm:w-5 sm:h-5" />
         </m.div>
       )}
     </m.div>
@@ -221,9 +221,9 @@ function LevelCard ({ level, title, icon: Icon, color, count, delay, firstSlug }
 
 function QuestionCard ({ title, excerpt, slug, level, index }) {
   const levelColors = {
-    [LEVELS.EASY]: 'bg-kids-mint text-kids-ocean',
-    [LEVELS.MEDIUM]: 'bg-kids-sunshine text-kids-coral',
-    [LEVELS.HARD]: 'bg-kids-coral text-white'
+    [LEVELS.EASY]: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400',
+    [LEVELS.MEDIUM]: 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400',
+    [LEVELS.HARD]: 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-400'
   }
 
   const LevelIcon = level === LEVELS.EASY ? Star : level === LEVELS.MEDIUM ? Flame : Trophy
@@ -238,19 +238,19 @@ function QuestionCard ({ title, excerpt, slug, level, index }) {
         href={slug}
         className='block'
       >
-        <div className='flex items-center gap-4 p-4 bg-white dark:bg-zinc-900 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border-2 border-transparent hover:border-kids-lavender group cursor-pointer'>
-          <div className={`p-3 rounded-full ${levelColors[level]} flex items-center justify-center shadow-sm`}>
-            <LevelIcon size={20} strokeWidth={2.5} />
+        <div className='flex items-center gap-3 sm:gap-4 p-4 sm:p-5 bg-white dark:bg-zinc-900 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border-2 border-transparent hover:border-indigo-400 dark:hover:border-indigo-500 group cursor-pointer'>
+          <div className={`shrink-0 p-2.5 sm:p-3 rounded-full ${levelColors[level]} flex items-center justify-center shadow-sm`}>
+            <LevelIcon size={18} sm={{ size: 20 }} strokeWidth={2.5} className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
           </div>
-          <div className='flex-1 min-w-0'>
-            <h4 className='font-bold text-lg truncate text-zinc-900 dark:text-zinc-100 group-hover:text-indigo-600 dark:group-hover:text-kids-sky transition-colors'>
+          <div className='flex-1 min-w-0 py-1'>
+            <h4 className='font-bold text-base sm:text-lg truncate text-zinc-900 dark:text-zinc-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors'>
               {title}
             </h4>
-            <p className='text-sm text-zinc-600 dark:text-zinc-400 truncate font-medium'>
+            <p className='text-sm text-zinc-600 dark:text-zinc-400 truncate font-medium mt-0.5'>
               {excerpt}
             </p>
           </div>
-          <ArrowRight size={24} className='text-zinc-400 group-hover:text-indigo-500 dark:group-hover:text-kids-sky group-hover:translate-x-1 transition-all' />
+          <ArrowRight size={20} sm={{ size: 24 }} className="w-5 h-5 sm:w-6 sm:h-6 text-zinc-400 group-hover:text-indigo-500 dark:group-hover:text-indigo-400 group-hover:translate-x-1 transition-all shrink-0" />
         </div>
       </Link>
     </m.div>
@@ -481,13 +481,13 @@ export default function Page () {
             animate={{ opacity: 1 }}
             transition={{ delay: 1 }}
           >
-            <h2 className='text-3xl md:text-4xl font-black text-center mb-12 text-zinc-900 dark:text-white flex items-center justify-center gap-4'>
-              <Sparkles className='text-yellow-400' />
-              Elige tu Nivel
-              <Sparkles className='text-yellow-400' />
+            <h2 className='text-2xl sm:text-3xl md:text-4xl font-black text-center mb-8 sm:mb-10 md:mb-12 text-zinc-900 dark:text-white flex items-center justify-center gap-3 sm:gap-4'>
+              <Sparkles className='text-yellow-400 w-6 h-6 sm:w-7 sm:h-7' />
+              <span className="px-2">Elige tu Nivel</span>
+              <Sparkles className='text-yellow-400 w-6 h-6 sm:w-7 sm:h-7' />
             </h2>
 
-            <div className='grid grid-cols-1 md:grid-cols-3 gap-8'>
+            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8'>
               <LevelCard
                 level='easy'
                 title='Principiante'
@@ -524,11 +524,11 @@ export default function Page () {
             animate={{ opacity: 1 }}
             transition={{ delay: 1.2 }}
           >
-            <h2 className='text-3xl md:text-4xl font-black text-center mb-12 text-zinc-900 dark:text-white'>
-              Preguntas Populares 🎯
+            <h2 className='text-2xl sm:text-3xl md:text-4xl font-black text-center mb-8 sm:mb-10 md:mb-12 text-zinc-900 dark:text-white'>
+              Preguntas Populares
             </h2>
 
-            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16'>
+            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6 mb-12 sm:mb-14 md:mb-16'>
               {questions.slice(0, 6).map((q, i) => (
                 <QuestionCard key={`featured-q-${q.slug.split('/')[1]}`} {...q} index={i} />
               ))}
@@ -542,24 +542,24 @@ export default function Page () {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 1.5 }}
           >
-            <div className='inline-block bg-white/70 dark:bg-white/5 backdrop-blur-xl rounded-[2.5rem] p-10 md:p-16 max-w-3xl border border-white dark:border-white/10 shadow-2xl relative overflow-hidden group'>
-              <div className='absolute -top-10 -right-10 text-indigo-500/10 group-hover:rotate-12 transition-transform duration-700'>
-                <Rocket size={200} />
+            <div className='inline-block bg-white/70 dark:bg-white/5 backdrop-blur-xl rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-8 md:p-12 lg:p-16 max-w-3xl border border-white dark:border-white/10 shadow-2xl relative overflow-hidden group'>
+              <div className='absolute -top-10 -right-10 sm:-top-10 sm:-right-10 text-indigo-500/10 group-hover:rotate-12 transition-transform duration-700 pointer-events-none'>
+                <Rocket size={120} sm={{ size: 160 }} md={{ size: 200 }} />
               </div>
-              <h3 className='text-3xl md:text-4xl font-black text-zinc-900 dark:text-white mb-6 relative z-10'>
-                ¿Sabías que...? 💡
+              <h3 className='text-2xl sm:text-3xl md:text-4xl font-black text-zinc-900 dark:text-white mb-4 sm:mb-5 md:mb-6 relative z-10'>
+                ¿Sabías que...?
               </h3>
-              <p className='text-zinc-700 dark:text-zinc-300 text-xl mb-10 leading-relaxed relative z-10 font-medium'>
-                React fue creado por Facebook y es usado por Netflix, Instagram y muchas más apps que usas cada día. ¡Aprende React y construye el futuro! 🌟
+              <p className='text-zinc-700 dark:text-zinc-300 text-base sm:text-lg md:text-xl mb-6 sm:mb-8 md:mb-10 leading-relaxed relative z-10 font-medium'>
+                React fue creado por Facebook y es usado por Netflix, Instagram y muchas más apps que usas cada día. ¡Aprende React y construye el futuro!
               </p>
               <m.button
-                className='px-10 py-5 bg-indigo-600 hover:bg-indigo-700 dark:bg-kids-coral dark:hover:bg-kids-rocket text-white font-black rounded-3xl text-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all flex items-center gap-3 mx-auto relative z-10'
+                className='px-6 sm:px-8 md:px-10 py-3 sm:py-4 md:py-5 bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-600 dark:hover:bg-indigo-700 text-white font-black rounded-2xl sm:rounded-3xl text-lg sm:text-xl md:text-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all flex items-center gap-2 sm:gap-3 mx-auto relative z-10'
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setPageState(prev => ({ ...prev, showRocket: true }))}
               >
                 ¡Empezar ahora!
-                <ArrowRight size={28} strokeWidth={3} />
+                <ArrowRight size={24} sm={{ size: 28 }} strokeWidth={3} className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7" />
               </m.button>
             </div>
           </m.div>
