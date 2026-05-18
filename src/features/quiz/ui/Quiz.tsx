@@ -25,36 +25,36 @@ function ScoreScreen ({ questions, score, resetQuiz }: { questions: QuizQuestion
     <m.div
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
-      className='p-8 text-center bg-white dark:bg-zinc-900 rounded-2xl border-2 border-zinc-200 dark:border-zinc-800 shadow-lg'
+      className='p-10 md:p-14 text-center bg-white dark:bg-zinc-900 rounded-3xl border-2 border-zinc-200 dark:border-zinc-800 shadow-xl'
     >
       <m.div
-        animate={{ rotate: [0, 10, -10, 10, 0], scale: [1, 1.2, 1] }}
+        animate={{ rotate: [0, 10, -10, 10, 0], scale: [1, 1.1, 1] }}
         transition={{ duration: 0.6, repeat: 1 }}
-        className='text-6xl mb-4 select-none'
+        className='text-7xl mb-6 select-none'
       >
         {emoji}
       </m.div>
-      <h3 className='text-2xl font-bold text-zinc-900 dark:text-white mb-1'>
+      <h3 className='text-3xl font-bold text-zinc-900 dark:text-white mb-2'>
         ¡Quiz Completado!
       </h3>
-      <p className='text-zinc-500 dark:text-zinc-400 mb-4 text-sm'>{message}</p>
-      <div className='inline-flex items-baseline gap-1 mb-6'>
-        <span className='text-5xl font-bold text-indigo-600 dark:text-indigo-400'>{score}</span>
-        <span className='text-xl text-zinc-400'>/{questions.length}</span>
+      <p className='text-zinc-500 dark:text-zinc-400 mb-8 text-base'>{message}</p>
+      <div className='inline-flex items-baseline gap-2 mb-10'>
+        <span className='text-6xl font-bold text-indigo-600 dark:text-indigo-400'>{score}</span>
+        <span className='text-2xl text-zinc-400 font-medium'>/ {questions.length}</span>
       </div>
 
-      <div className='w-full h-3 bg-zinc-100 dark:bg-zinc-800 rounded-full overflow-hidden mb-6'>
+      <div className='w-full h-4 bg-zinc-100 dark:bg-zinc-800 rounded-full overflow-hidden mb-10 border border-zinc-200/50 dark:border-zinc-700/50'>
         <m.div
           className={`h-full rounded-full ${isPerfect ? 'bg-emerald-500' : isGood ? 'bg-indigo-500' : 'bg-amber-500'}`}
           initial={{ width: 0 }}
           animate={{ width: `${(score / questions.length) * 100}%` }}
-          transition={{ duration: 1, ease: 'easeOut' }}
+          transition={{ duration: 1.2, ease: [0.34, 1.56, 0.64, 1] }}
         />
       </div>
 
       <button
         onClick={resetQuiz}
-        className='px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-sm transition-all hover:shadow-lg active:scale-95'
+        className='px-10 py-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-bold text-base transition-all hover:shadow-lg shadow-indigo-500/20 active:scale-95'
       >
         🔄 Intentar de nuevo
       </button>
@@ -68,13 +68,16 @@ function ReviewSection ({ questions, userAnswers }: { questions: QuizQuestion[],
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.25 }}
-      className='p-5 bg-zinc-50 dark:bg-zinc-900/50 rounded-2xl border border-zinc-200 dark:border-zinc-800'
+      className='p-6 md:p-10 bg-zinc-50 dark:bg-zinc-900/50 rounded-3xl border border-zinc-200 dark:border-zinc-800'
     >
-      <h4 className='text-lg font-bold text-zinc-900 dark:text-white mb-5 flex items-center gap-2'>
-        <span>📝</span> Revisión de respuestas
+      <h4 className='text-xl font-bold text-zinc-900 dark:text-white mb-8 flex items-center gap-3'>
+        <div className='size-8 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center shadow-sm'>
+          <span>📝</span>
+        </div>
+        Revisión de respuestas
       </h4>
 
-      <div className='space-y-5'>
+      <div className='space-y-6'>
         {questions.map((q, qIndex) => {
           const userAnswer = userAnswers[qIndex]
           const isCorrect = userAnswer === q.answer
@@ -82,55 +85,55 @@ function ReviewSection ({ questions, userAnswers }: { questions: QuizQuestion[],
           return (
             <div
               key={q.question}
-              className={`p-4 rounded-xl border-2 bg-white dark:bg-zinc-900 transition-all ${
+              className={`p-6 rounded-2xl border-2 bg-white dark:bg-zinc-900 transition-all shadow-sm ${
                 isCorrect
                   ? 'border-emerald-200 dark:border-emerald-900/30'
                   : 'border-red-200 dark:border-red-900/30'
               }`}
             >
-              <div className='flex items-start gap-3 mb-3'>
+              <div className='flex items-start gap-4 mb-6'>
                 <span
-                  className={`flex-shrink-0 size-7 rounded-full flex items-center justify-center font-bold text-white text-xs ${
+                  className={`flex-shrink-0 size-8 rounded-xl flex items-center justify-center font-bold text-white text-sm shadow-sm ${
                     isCorrect ? 'bg-emerald-500' : 'bg-red-500'
                   }`}
                 >
                   {isCorrect ? '✓' : '✗'}
                 </span>
-                <div>
-                  <span className='text-[10px] uppercase tracking-wider font-bold text-zinc-400 dark:text-zinc-500'>
+                <div className='space-y-1'>
+                  <span className='text-[10px] uppercase tracking-[0.2em] font-black text-zinc-400 dark:text-zinc-500'>
                     Pregunta {qIndex + 1}
                   </span>
-                  <h5 className='text-sm font-bold text-zinc-900 dark:text-white mt-0.5 leading-snug'>
+                  <h5 className='text-base font-bold text-zinc-900 dark:text-white leading-snug'>
                     {q.question}
                   </h5>
                 </div>
               </div>
 
-              <div className='grid grid-cols-1 sm:grid-cols-2 gap-2'>
+              <div className='grid grid-cols-1 sm:grid-cols-2 gap-3'>
                 {q.options.map((option, oIndex) => {
                   const isUserSelected = userAnswer === oIndex
                   const isCorrectOption = q.answer === oIndex
 
-                  let optClass = 'p-2.5 rounded-lg border text-xs transition-all flex justify-between items-center gap-2 '
+                  let optClass = 'p-3.5 rounded-xl border text-sm transition-all flex justify-between items-center gap-3 '
                   let badge: React.ReactNode = null
 
                   if (isCorrectOption) {
-                    optClass += 'border-emerald-400 bg-emerald-50 dark:bg-emerald-950/20 text-emerald-700 dark:text-emerald-300 font-semibold'
-                    badge = <span className='text-emerald-600 dark:text-emerald-400 text-[10px] font-bold shrink-0'>✓ Correcta</span>
+                    optClass += 'border-emerald-400 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300 font-bold'
+                    badge = <span className='text-emerald-600 dark:text-emerald-400 text-[10px] font-black uppercase tracking-wider shrink-0'>✓ Correcta</span>
                   } else if (isUserSelected) {
-                    optClass += 'border-red-400 bg-red-50 dark:bg-red-950/20 text-red-700 dark:text-red-300 font-semibold'
-                    badge = <span className='text-red-500 dark:text-red-400 text-[10px] font-bold shrink-0'>Tu respuesta</span>
+                    optClass += 'border-red-400 bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300 font-bold'
+                    badge = <span className='text-red-500 dark:text-red-400 text-[10px] font-black uppercase tracking-wider shrink-0'>Tu selección</span>
                   } else {
                     optClass += 'border-zinc-100 dark:border-zinc-800 text-zinc-400 dark:text-zinc-500 opacity-60'
                   }
 
                   return (
                     <div key={option} className={optClass}>
-                      <span className='flex items-center gap-2'>
-                        <span className='font-bold text-zinc-400 dark:text-zinc-600 text-[10px]'>
+                      <span className='flex items-center gap-3'>
+                        <span className='font-black text-zinc-300 dark:text-zinc-700 text-[10px]'>
                           {OPTION_LETTERS[oIndex]}
                         </span>
-                        {option}
+                        <span className='font-medium'>{option}</span>
                       </span>
                       {badge}
                     </div>

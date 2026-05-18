@@ -106,33 +106,33 @@ export default function Page () {
 
   return (
     <LazyMotion features={domAnimation}>
-      <div className='py-12 md:py-24 space-y-24'>
+      <div className='py-12 md:py-24 space-y-32'>
         {/* Hero Section */}
-        <section className='max-w-4xl'>
+        <section className='max-w-4xl mx-auto text-center md:text-left'>
           <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className='text-5xl md:text-7xl font-bold tracking-tight text-zinc-900 dark:text-white mb-8'>
+            <h1 className='text-5xl md:text-7xl font-bold tracking-tight text-zinc-900 dark:text-white mb-8 leading-[1.1]'>
               Domina <span className='text-indigo-600 dark:text-indigo-400'>React</span> desde los fundamentos.
             </h1>
-            <p className='text-xl md:text-2xl text-zinc-600 dark:text-zinc-400 leading-relaxed mb-12 max-w-2xl'>
+            <p className='text-xl md:text-2xl text-zinc-600 dark:text-zinc-400 leading-relaxed mb-12 max-w-2xl mx-auto md:mx-0'>
               Una guía técnica exhaustiva para preparar tus entrevistas técnicas y profundizar en el ecosistema de React.
             </p>
 
-            <div className='flex flex-wrap gap-6 items-center'>
+            <div className='flex flex-wrap gap-6 items-center justify-center md:justify-start'>
               <Link href='#niveles'>
-                <button className='px-8 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-full transition-all flex items-center gap-2'>
+                <button className='px-8 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-full transition-all flex items-center gap-2 shadow-lg shadow-indigo-500/20'>
                   Explorar Contenido
                   <ArrowRight size={20} />
                 </button>
               </Link>
-              <div className='flex items-center gap-4 px-6 py-4 bg-zinc-100 dark:bg-zinc-900 rounded-full border border-zinc-200 dark:border-zinc-800'>
+              <div className='flex items-center gap-4 px-6 py-4 bg-zinc-50 dark:bg-zinc-900 rounded-full border border-zinc-200 dark:border-zinc-800'>
                 <div className='flex gap-1.5'>
-                  <div className='size-8 rounded-full bg-emerald-500 flex items-center justify-center text-white'><Zap size={14} /></div>
-                  <div className='size-8 rounded-full bg-blue-500 flex items-center justify-center text-white'><Code2 size={14} /></div>
-                  <div className='size-8 rounded-full bg-indigo-500 flex items-center justify-center text-white'><Layout size={14} /></div>
+                  <div className='size-8 rounded-full bg-emerald-500 flex items-center justify-center text-white shadow-sm'><Zap size={14} /></div>
+                  <div className='size-8 rounded-full bg-blue-500 flex items-center justify-center text-white shadow-sm'><Code2 size={14} /></div>
+                  <div className='size-8 rounded-full bg-indigo-500 flex items-center justify-center text-white shadow-sm'><Layout size={14} /></div>
                 </div>
                 <span className='text-sm font-bold text-zinc-700 dark:text-zinc-300'>
                   {readCount} / {totalQuestions} Completadas
@@ -143,13 +143,13 @@ export default function Page () {
         </section>
 
         {/* Level Selection */}
-        <section id='niveles' className='scroll-mt-24'>
-          <div className='flex items-center justify-between mb-12'>
-            <h2 className='text-3xl font-bold text-zinc-900 dark:text-white'>Niveles de Dificultad</h2>
-            <div className='h-px flex-1 bg-zinc-200 dark:bg-zinc-800 ml-8 hidden md:block' />
+        <section id='niveles' className='scroll-mt-32'>
+          <div className='flex items-center gap-8 mb-16'>
+            <h2 className='text-3xl font-bold text-zinc-900 dark:text-white whitespace-nowrap'>Niveles de Dificultad</h2>
+            <div className='h-px w-full bg-zinc-200 dark:bg-zinc-800 hidden md:block' />
           </div>
 
-          <div className='grid grid-cols-1 md:grid-cols-3 gap-8'>
+          <div className='grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10'>
             <LevelCard
               level='easy'
               title='Principiante'
@@ -179,12 +179,12 @@ export default function Page () {
 
         {/* Featured Content */}
         <section>
-          <div className='flex items-center justify-between mb-12'>
-            <h2 className='text-3xl font-bold text-zinc-900 dark:text-white'>Preguntas Destacadas</h2>
-            <div className='h-px flex-1 bg-zinc-200 dark:bg-zinc-800 ml-8 hidden md:block' />
+          <div className='flex items-center gap-8 mb-16'>
+            <h2 className='text-3xl font-bold text-zinc-900 dark:text-white whitespace-nowrap'>Preguntas Destacadas</h2>
+            <div className='h-px w-full bg-zinc-200 dark:bg-zinc-800 hidden md:block' />
           </div>
 
-          <div className='grid grid-cols-1 md:grid-cols-3 gap-6'>
+          <div className='grid grid-cols-1 md:grid-cols-3 gap-8'>
             {featured.map((q) => (
               <FeaturedQuestion key={q.slug} {...q} />
             ))}
@@ -192,15 +192,15 @@ export default function Page () {
         </section>
 
         {/* Footer Info */}
-        <section className='pt-12 border-t border-zinc-200 dark:border-zinc-800'>
-          <div className='bg-indigo-600 rounded-3xl p-12 text-center text-white'>
-            <h3 className='text-3xl md:text-4xl font-bold mb-6'>¿Listo para profundizar?</h3>
-            <p className='text-lg md:text-xl text-indigo-100 mb-10 max-w-2xl mx-auto'>
+        <section className='pt-12'>
+          <div className='bg-indigo-600 rounded-[2.5rem] p-12 md:p-20 text-center text-white shadow-2xl shadow-indigo-500/20'>
+            <h3 className='text-3xl md:text-5xl font-bold mb-8 leading-tight'>¿Listo para profundizar?</h3>
+            <p className='text-lg md:text-2xl text-indigo-100 mb-12 max-w-2xl mx-auto leading-relaxed'>
               Esta guía se actualiza constantemente con los últimos patrones de React y mejores prácticas de la industria.
             </p>
-            <div className='flex justify-center gap-4'>
+            <div className='flex justify-center'>
               <Link href='/que-es-react/#content'>
-                <button className='px-8 py-4 bg-white text-indigo-600 font-bold rounded-full hover:bg-indigo-50 transition-all'>
+                <button className='px-10 py-5 bg-white text-indigo-600 font-bold rounded-full hover:bg-indigo-50 transition-all text-lg shadow-xl'>
                   Comenzar Lectura
                 </button>
               </Link>
