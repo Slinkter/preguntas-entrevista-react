@@ -1,7 +1,7 @@
 import { cache } from 'react'
 import fs from 'fs-extra'
 import path from 'path'
-import indexData from '../../../public/content/index.json'
+import indexData from '../../../../public/content/index.json'
 
 // Pre-build index lookup map for constant-time index search O(1)
 let postIndexMap = null

@@ -4,6 +4,10 @@
   <i>De cero a experto. Con respuestas detalladas en Español 🇪🇸</i>
 
 </div>
+ollama launch claude --model minimax-m2.5:cloud
+ollama run gemma3:27b-cloud
+
+ollama launch claude --model gemma3:27b-cloud
 
 ---
 

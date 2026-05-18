@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import Fuse from 'fuse.js'
-import { readIndex } from '@/shared/lib/posts.js'
+import { readIndex } from '@/entities/post/model/posts'
 
 export const runtime = 'nodejs'
 

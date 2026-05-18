@@ -1,4 +1,4 @@
-import { fetchPost, listPosts } from '@/shared/lib/posts.js'
+import { fetchPost, listPosts } from '@/entities/post/model/posts'
 import { CornellTemplate } from '@/app_views/post/ui/CornellTemplate'
 import './HighlightCode.css'
 

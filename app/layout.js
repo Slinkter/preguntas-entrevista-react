@@ -2,7 +2,7 @@ import './globals.css'
 import { Space_Grotesk as SpaceGrotesk } from 'next/font/google'
 import { ThemeContextProvider } from '@/shared/model/ThemeContext'
 import { ThemeProvider } from '@/shared/ui/ThemeProvider'
-import { Header } from '@/widgets/header/ui/Header/Header'
+import { Header } from '@/widgets/header/ui/Header'
 
 const spaceGrotesk = SpaceGrotesk({ weight: ['400', '700'], subsets: ['latin'] })
 

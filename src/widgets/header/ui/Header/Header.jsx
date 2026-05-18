@@ -6,11 +6,11 @@ import debounce from 'just-debounce-it'
 import Link from 'next/link'
 import { Combobox } from '@headlessui/react'
 
-import { SearchIcon } from '@/shared/ui/SearchIcon/SearchIcon'
-import { ThemeToggle } from '@/features/theme/ui/ThemeToggle/ThemeToggle'
+import { SearchIcon } from '@/shared/ui/SearchIcon'
+import { ThemeToggle } from '@/features/theme/ui/ThemeToggle'
 
 import { useEventListener } from '@/shared/lib/useEventListener'
-import counter from '@/../public/content/counter.json'
+import { counter } from '@/entities/post/model/stats'
 
 export function Header () {
   const pathname = usePathname()
