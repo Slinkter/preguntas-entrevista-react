@@ -222,89 +222,105 @@ const addCodeHighlight = async (markdown, level) => {
 }
 
 async function compileContent() {
-  console.log('Iniciando compilación de contenido modular...')
-  const contentDirExists = await fs.pathExists('./content')
-  if (!contentDirExists) {
-    console.error('La carpeta /content no existe. Ejecuta primero "node scripts/splitAndEnrich.mjs"')
+  console.log('Iniciando compilación de contenido modular directamente desde README.md...')
+  const readmeExists = await fs.pathExists('./README.md')
+  if (!readmeExists) {
+    console.error('El archivo README.md no existe en el directorio raíz.')
     return
   }
 
-  // Find all markdown files recursively
+  const readmeContent = await fs.readFile('./README.md', 'utf-8')
+  const lines = readmeContent.split('\n')
+
   const index = []
   const counter = { total: 0 }
   const promises = []
 
-  const levelsDirs = Object.keys(LEVEL_DIR_MAPPING)
+  let currentLevel = 0
+  let currentQuestion = null
+  const parsedQuestions = []
 
-  for (const levelDir of levelsDirs) {
-    const dirPath = `./content/${levelDir}`
-    const exists = await fs.pathExists(dirPath)
-    if (!exists) continue
-
-    const files = await fs.readdir(dirPath)
-    const mdFiles = files.filter(f => f.endsWith('.md'))
-
-    const levelValue = LEVEL_DIR_MAPPING[levelDir]
-
-    for (const file of mdFiles) {
-      const filePath = `${dirPath}/${file}`
-      const fileContent = await fs.readFile(filePath, 'utf-8')
-      
-      const lines = fileContent.split('\n')
-      // First line should be the title "# Title"
-      let title = lines[0].replace('# ', '').trim()
-      let bodyMarkdown = lines.slice(1).join('\n').trim()
-
-      const slug = file.replace('.md', '')
-
-      // Add to main listing index
-      index.push({
-        id: slug,
-        text: title,
-        level: levelValue
-      })
-
-      counter.total++
-
-      // Process compile promise
-      const processPromise = (async () => {
-        // Clean markdown links (strip external URLs, keep text only, etc., to match old formatting if desired)
-        // Strip out returns like "Volver a índice" if they slipped in
-        let cleanedMarkdown = bodyMarkdown
-          .replaceAll('**[⬆ Volver a índice](#índice)**', '')
-          .replaceAll('](#', '](/')
-          .replace(/\[([^\]]+)\]\(https?:\/\/[^)]+\)/g, '$1') // Strip all external links, keeping only text
-
-        // Add code syntax highlighting
-        cleanedMarkdown = await addCodeHighlight(cleanedMarkdown, levelValue)
-
-        // Parse to tokens for metadata
-        const tokens = marked.lexer(cleanedMarkdown)
-        const { summary, keyConcepts, quiz } = extractMetadata(tokens, title)
-
-        // Compile markdown body to HTML
-        let htmlContent = marked.parser(tokens)
-
-        // Clean HTML heading tags
-        htmlContent = htmlContent
-          .replace('<h4 ', '<h1 ')
-          .replace('</h4', '</h1')
-          .replace('<hr>', '')
-
-        // Write the single JSON file to public/content/
-        await fs.outputJSON(`./public/content/${slug}.json`, {
-          id: slug,
-          level: levelValue,
-          title: title,
-          content: htmlContent,
-          summary: summary,
-          keyConcepts: keyConcepts,
-          quiz: quiz
-        })
-      })()
-
-      promises.push(processPromise)
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i]
+    if (line.startsWith('### ')) {
+      const levelStr = line.replace('### ', '').trim().toLowerCase()
+      if (levelStr.includes('principiante')) {
+        currentLevel = 0
+      } else if (levelStr.includes('intermedio')) {
+        currentLevel = 1
+      } else if (levelStr.includes('experto')) {
+        currentLevel = 2
+      } else if (levelStr.includes('errores')) {
+        currentLevel = -1
+      }
+    } else if (line.startsWith('#### ')) {
+      if (currentQuestion) {
+        parsedQuestions.push(currentQuestion)
+      }
+      const title = line.replace('#### ', '').trim()
+      currentQuestion = {
+        title,
+        level: currentLevel,
+        bodyLines: []
+      }
+    } else if (currentQuestion) {
+      currentQuestion.bodyLines.push(line)
     }
+  }
+  if (currentQuestion) {
+    parsedQuestions.push(currentQuestion)
+  }
+
+  for (const question of parsedQuestions) {
+    const { title, level, bodyLines } = question
+    const slug = slugify(title)
+
+    // Add to main listing index
+    index.push({
+      id: slug,
+      text: title,
+      level: level
+    })
+
+    counter.total++
+
+    // Process compile promise
+    const processPromise = (async () => {
+      let bodyMarkdown = bodyLines.join('\n').trim()
+      let cleanedMarkdown = bodyMarkdown
+        .replaceAll('**[⬆ Volver a índice](#índice)**', '')
+        .replaceAll('](#', '](/')
+        .replace(/\[([^\]]+)\]\(https?:\/\/[^)]+\)/g, '$1') // Strip all external links, keeping only text
+
+      // Add code syntax highlighting
+      cleanedMarkdown = await addCodeHighlight(cleanedMarkdown, level)
+
+      // Parse to tokens for metadata
+      const tokens = marked.lexer(cleanedMarkdown)
+      const { summary, keyConcepts, quiz } = extractMetadata(tokens, title)
+
+      // Compile markdown body to HTML
+      let htmlContent = marked.parser(tokens)
+
+      // Clean HTML heading tags
+      htmlContent = htmlContent
+        .replace(/<h4 /g, '<h1 ')
+        .replace(/<\/h4/g, '</h1')
+        .replace(/<hr>/g, '')
+
+      // Write the single JSON file to public/content/
+      await fs.outputJSON(`./public/content/${slug}.json`, {
+        id: slug,
+        level: level,
+        title: title,
+        content: htmlContent,
+        summary: summary,
+        keyConcepts: keyConcepts,
+        quiz: quiz
+      })
+    })()
+
+    promises.push(processPromise)
   }
 
   // Wait for all compilations to finish
@@ -313,8 +329,7 @@ async function compileContent() {
   // Write counter.json and index.json
   await fs.outputJSON('./public/content/counter.json', counter)
   
-  // Sort index by level first (0 -> 1 -> 2 -> -1) then alphabetically or as originally ordered
-  // To keep it clean, we can sort it so levels are grouped:
+  // Sort index by level order
   const levelOrder = [0, 1, 2, -1]
   index.sort((a, b) => {
     if (a.level !== b.level) {
