@@ -10,12 +10,11 @@ const LEVELS = {
   ERRORS: -1
 }
 
-const MAP_LEVELS = {
-  principiante: LEVELS.EASY,
-  intermedio: LEVELS.MEDIUM,
-  avanzado: LEVELS.HARD,
-  experto: LEVELS.HARD,
-  'errores típicos en react': LEVELS.ERRORS
+const LEVEL_DIR_MAPPING = {
+  'principiante': LEVELS.EASY,
+  'intermedio': LEVELS.MEDIUM,
+  'experto': LEVELS.HARD,
+  'errores-tipicos': LEVELS.ERRORS
 }
 
 /**
@@ -37,7 +36,6 @@ const extractMetadata = (tokens, title) => {
   }
 
   // 2. Key Concepts: Recursively extract bold text and code spans
-  // Only collect meaningful, multi-word or technical terms (not single short words)
   const concepts = new Set()
   const STOP_WORDS = new Set([
     'que', 'con', 'por', 'para', 'una', 'uno', 'los', 'las', 'del',
@@ -53,13 +51,11 @@ const extractMetadata = (tokens, title) => {
       const boldMatches = t.text.matchAll(/\*\*([^*]+)\*\*/g)
       for (const match of boldMatches) {
         const concept = match[1].trim()
-        // Accept multi-word phrases or technical terms with length ≥8
         if (concept.length >= 8 && concept.length < 60) {
           concepts.add(concept)
         }
       }
       // Code spans like `useState`, `useEffect` — meaningful if ≥5 chars
-      // and not trivial booleans/short vars
       const CODE_STOP = new Set(['true', 'false', 'null', 'undefined', 'off', 'on',
         'key', 'ref', 'id', 'el', 'fn', 'cb', 'ok', 'err', 'res', 'req',
         'count', 'index', 'value', 'state', 'props', 'event', 'e', 'i', 'n',
@@ -69,7 +65,6 @@ const extractMetadata = (tokens, title) => {
       for (const match of codeMatches) {
         const concept = match[1].trim()
         const lower = concept.toLowerCase()
-        // Accept code tokens with ≥5 chars that are not trivial stop words
         if (
           concept.length >= 5 &&
           concept.length < 50 &&
@@ -86,23 +81,17 @@ const extractMetadata = (tokens, title) => {
 
   tokens.forEach(processToken)
 
-  // DO NOT add raw words from the title — they are too short and out of context
-
   const keyConcepts = Array.from(concepts)
     .filter(c => {
       const lower = c.toLowerCase()
-      // Remove stop words as standalone concept
       if (STOP_WORDS.has(lower)) return false
-      // Must have at least 3 chars
       if (c.length < 3) return false
-      // Remove partial sentences (contains full stop mid-phrase)
       if (c.includes('. ')) return false
       return true
     })
     .slice(0, 10)
 
   // 3. Quiz: Only generate if we have substantive concepts (≥8 chars)
-  //    This avoids meaningless questions with single words as answers.
   const validConcepts = keyConcepts.filter(c => c.length >= 8)
 
   const DISTRACTOR_POOL = [
@@ -158,7 +147,6 @@ const extractMetadata = (tokens, title) => {
       })
     }
   }
-  // If not enough valid concepts, quiz stays empty — better no quiz than a misleading one
 
   return {
     summary: summary || 'No hay un resumen disponible para esta sección.',
@@ -167,121 +155,178 @@ const extractMetadata = (tokens, title) => {
   }
 }
 
-const addCodeHighlight = async (markdown) => {
+const addCodeHighlight = async (markdown, level) => {
+  const LEVEL_ACCENTS = {
+    0: {
+      border: 'border-l-4 border-l-emerald-500 dark:border-l-emerald-400 border-y-zinc-200 border-r-zinc-200 dark:border-y-zinc-800 dark:border-r-zinc-800',
+      labelBg: 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400 border-emerald-100 dark:border-emerald-900/30'
+    },
+    1: {
+      border: 'border-l-4 border-l-blue-500 dark:border-l-blue-400 border-y-zinc-200 border-r-zinc-200 dark:border-y-zinc-800 dark:border-r-zinc-800',
+      labelBg: 'bg-blue-50 dark:bg-blue-950/30 text-blue-600 dark:text-blue-400 border-blue-100 dark:border-blue-900/30'
+    },
+    2: {
+      border: 'border-l-4 border-l-purple-500 dark:border-l-purple-400 border-y-zinc-200 border-r-zinc-200 dark:border-y-zinc-800 dark:border-r-zinc-800',
+      labelBg: 'bg-purple-50 dark:bg-purple-950/30 text-purple-600 dark:text-purple-400 border-purple-100 dark:border-purple-900/30'
+    },
+    [-1]: {
+      border: 'border-l-4 border-l-amber-500 dark:border-l-amber-400 border-y-zinc-200 border-r-zinc-200 dark:border-y-zinc-800 dark:border-r-zinc-800',
+      labelBg: 'bg-amber-50 dark:bg-amber-950/30 text-amber-600 dark:text-amber-400 border-amber-100 dark:border-amber-900/30'
+    }
+  }
+
+  const accent = LEVEL_ACCENTS[level] || LEVEL_ACCENTS[0]
+
   const codeBlockRegex = /^```(\w+)\n([a-z]*[\s\S]*?)\n```/gm
   for (const match of markdown.matchAll(codeBlockRegex)) {
     let lang = match[1]
     const isPrismLanguageLoaded = Object.keys(Prism.languages).filter(id => typeof Prism.languages[id] === 'object').includes(lang)
     if (!isPrismLanguageLoaded) {
       try {
-        // dynamically import the required component for languague
         const component = `prismjs/components/prism-${lang}.js`
         await import(component)
       } catch (error) {
         if (error instanceof Error && error.code === 'ERR_MODULE_NOT_FOUND') {
-          lang = 'txt' // fallback to plain text if the language component is not found
+          lang = 'txt'
         } else {
           throw error
         }
       }
     }
     const code = Prism.highlight(match[2], Prism.languages[lang], lang)
-    const block = `<pre><code class="language-${lang}">${code}</code></pre>`
+    const langName = lang.toUpperCase()
+
+    const block = `
+<section class="code-section-wrapper my-12 rounded-2xl overflow-hidden bg-white dark:bg-[#070a13] shadow-md border border-zinc-200 dark:border-zinc-850/80 transition-all hover:shadow-lg ${accent.border}">
+  <div class="flex items-center justify-between px-6 py-3.5 bg-zinc-50/50 dark:bg-[#0d111d]/50 border-b border-zinc-200 dark:border-zinc-800/80">
+    <div class="flex items-center gap-3">
+      <div class="flex gap-2">
+        <div class="w-3 h-3 rounded-full bg-rose-400/80"></div>
+        <div class="w-3 h-3 rounded-full bg-amber-400/80"></div>
+        <div class="w-3 h-3 rounded-full bg-emerald-400/80"></div>
+      </div>
+      <span class="text-[11px] font-black uppercase tracking-widest text-zinc-400 dark:text-zinc-500 ml-2">${langName}</span>
+      <span class="px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-wider border ${accent.labelBg}">CÓDIGO</span>
+    </div>
+    <button class="copy-button flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-[#0d111d] border border-zinc-200 dark:border-zinc-800/80 text-zinc-500 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all shadow-sm active:scale-95">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      <span class="text-[11px] font-bold uppercase tracking-wide label">Copiar</span>
+    </button>
+  </div>
+  <pre class="language-${lang}"><code class="language-${lang}">${code}</code></pre>
+</section>
+`
     markdown = markdown.replace(match[0], block)
   }
   return markdown
 }
 
-const readme = await fs.readFile('./README.md', 'utf-8')
-const start = readme.indexOf('### ')
+async function compileContent() {
+  console.log('Iniciando compilación de contenido modular...')
+  const contentDirExists = await fs.pathExists('./content')
+  if (!contentDirExists) {
+    console.error('La carpeta /content no existe. Ejecuta primero "node scripts/splitAndEnrich.mjs"')
+    return
+  }
 
-const cleaned = (await addCodeHighlight(readme))
-  .replaceAll('**[⬆ Volver a índice](#índice)**', '')
-  .replaceAll('](#', '](/')
-  .replace(/\[([^\]]+)\]\(https?:\/\/[^)]+\)/g, '$1') // Strip all external links, keeping only text
-  .slice(start)
+  // Find all markdown files recursively
+  const index = []
+  const counter = { total: 0 }
+  const promises = []
 
-fs.outputFile('./public/content/README.md', cleaned, { encoding: 'utf-8' })
+  const levelsDirs = Object.keys(LEVEL_DIR_MAPPING)
 
-const tree = marked.lexer(cleaned)
+  for (const levelDir of levelsDirs) {
+    const dirPath = `./content/${levelDir}`
+    const exists = await fs.pathExists(dirPath)
+    if (!exists) continue
 
-let previousId = null
-let previousTitle = ''
-const index = []
-let levelLiteral = 'principiante'
-let stack = []
+    const files = await fs.readdir(dirPath)
+    const mdFiles = files.filter(f => f.endsWith('.md'))
 
-const counter = {
-  total: 0
+    const levelValue = LEVEL_DIR_MAPPING[levelDir]
+
+    for (const file of mdFiles) {
+      const filePath = `${dirPath}/${file}`
+      const fileContent = await fs.readFile(filePath, 'utf-8')
+      
+      const lines = fileContent.split('\n')
+      // First line should be the title "# Title"
+      let title = lines[0].replace('# ', '').trim()
+      let bodyMarkdown = lines.slice(1).join('\n').trim()
+
+      const slug = file.replace('.md', '')
+
+      // Add to main listing index
+      index.push({
+        id: slug,
+        text: title,
+        level: levelValue
+      })
+
+      counter.total++
+
+      // Process compile promise
+      const processPromise = (async () => {
+        // Clean markdown links (strip external URLs, keep text only, etc., to match old formatting if desired)
+        // Strip out returns like "Volver a índice" if they slipped in
+        let cleanedMarkdown = bodyMarkdown
+          .replaceAll('**[⬆ Volver a índice](#índice)**', '')
+          .replaceAll('](#', '](/')
+          .replace(/\[([^\]]+)\]\(https?:\/\/[^)]+\)/g, '$1') // Strip all external links, keeping only text
+
+        // Add code syntax highlighting
+        cleanedMarkdown = await addCodeHighlight(cleanedMarkdown, levelValue)
+
+        // Parse to tokens for metadata
+        const tokens = marked.lexer(cleanedMarkdown)
+        const { summary, keyConcepts, quiz } = extractMetadata(tokens, title)
+
+        // Compile markdown body to HTML
+        let htmlContent = marked.parser(tokens)
+
+        // Clean HTML heading tags
+        htmlContent = htmlContent
+          .replace('<h4 ', '<h1 ')
+          .replace('</h4', '</h1')
+          .replace('<hr>', '')
+
+        // Write the single JSON file to public/content/
+        await fs.outputJSON(`./public/content/${slug}.json`, {
+          id: slug,
+          level: levelValue,
+          title: title,
+          content: htmlContent,
+          summary: summary,
+          keyConcepts: keyConcepts,
+          quiz: quiz
+        })
+      })()
+
+      promises.push(processPromise)
+    }
+  }
+
+  // Wait for all compilations to finish
+  await Promise.all(promises)
+
+  // Write counter.json and index.json
+  await fs.outputJSON('./public/content/counter.json', counter)
+  
+  // Sort index by level first (0 -> 1 -> 2 -> -1) then alphabetically or as originally ordered
+  // To keep it clean, we can sort it so levels are grouped:
+  const levelOrder = [0, 1, 2, -1]
+  index.sort((a, b) => {
+    if (a.level !== b.level) {
+      return levelOrder.indexOf(a.level) - levelOrder.indexOf(b.level)
+    }
+    return a.text.localeCompare(b.text)
+  })
+
+  await fs.outputJSON('./public/content/index.json', index)
+  
+  console.log('¡Compilación de archivos JSON completada exitosamente!')
+  console.log(`Total de preguntas compiladas: ${counter.total}`)
 }
 
-const promises = tree.map((item, i) => {
-  const { depth, type, text } = item
-
-  const isHeading = type === 'heading' && depth === 4
-  const isLevel = depth === 3
-  const isLast = i === tree.length - 1
-
-  if (isLevel) {
-    levelLiteral = text.toLowerCase()
-    return null
-  }
-
-  if (isHeading || isLast) {
-    let id
-    let level
-
-    if (!isLast) {
-      id = slugify(text)
-      level = MAP_LEVELS[levelLiteral]
-      index.push({ id, text, level })
-    }
-
-    counter.total++
-
-    // only for the first one
-    if (previousId === null) {
-      previousId = id
-      previousTitle = text
-    }
-
-    if (previousId !== id || isLast) {
-      const content = marked.parser(stack)
-
-      const { summary, keyConcepts, quiz } = extractMetadata(stack, previousTitle)
-
-      content
-        .replace('<h4 ', '<h1 ')
-        .replace('</h4', '</h1')
-        .replace('<hr>', '')
-
-      const promise = fs.outputJSON(
-        `./public/content/${previousId}.json`,
-        {
-          id: previousId,
-          level,
-          title: previousTitle,
-          content,
-          summary,
-          keyConcepts,
-          quiz
-        }
-      )
-
-      stack = []
-      previousId = id
-      previousTitle = text
-
-      return promise
-    }
-  }
-
-  stack.push(item)
-  return null
-}).filter(Boolean)
-
-Promise.all(promises).then(() => {
-  fs.outputJSON('./public/content/counter.json', counter)
-  fs.outputJSON('./public/content/index.json', index)
-  console.log('All files generated')
-})
+compileContent().catch(console.error)

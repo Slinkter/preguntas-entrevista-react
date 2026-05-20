@@ -194,3 +194,15 @@ pre[class*='language-']::-webkit-scrollbar-thumb:hover {
 .dark .token.function { color: #60a5fa; }
 .dark .token.class-name { color: #fbbf24; }
 .dark .token.keyword { color: #a78bfa; }
+
+/* High-specificity overrides to beat Tailwind Typography's prose-pre backgrounds */
+.prose pre[class*='language-'] {
+	background: #ffffff !important;
+	color: #18181b !important;
+	border: none !important;
+}
+
+.dark .prose pre[class*='language-'] {
+	background: #070a13 !important;
+	color: #e4e4e7 !important;
+}
