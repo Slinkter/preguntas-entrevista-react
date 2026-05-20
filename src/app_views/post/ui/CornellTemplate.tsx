@@ -112,7 +112,7 @@ export const CornellTemplate = ({ post }: CornellTemplateProps) => {
 
   return (
     <LazyMotion features={domAnimation}>
-      <div className='max-w-3xl mx-auto px-4 py-12 md:py-20 space-y-12 md:space-y-16' ref={containerRef}>
+      <div className='max-w-3xl mx-auto px-4 pt-2 pb-16 md:pb-24 space-y-10 md:space-y-14' ref={containerRef}>
 
         {/* Progress Bar */}
         <div className='fixed top-0 left-0 w-full h-1 z-50 bg-zinc-100 dark:bg-zinc-800'>
@@ -123,32 +123,33 @@ export const CornellTemplate = ({ post }: CornellTemplateProps) => {
           />
         </div>
 
-        {/* Header Info */}
-        <m.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className='flex flex-wrap items-center gap-6'
-        >
-          <Link href='/' className='text-sm font-bold text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors flex items-center gap-2'>
-            <ChevronLeft size={18} />
-            Volver al inicio
-          </Link>
-          <div className='h-4 w-px bg-zinc-200 dark:bg-zinc-800' />
-          <span className={`px-3 py-1 rounded-full text-[11px] font-bold border uppercase tracking-wider ${levelClass}`}>
-            {levelLabel}
-          </span>
-        </m.div>
-
         {/* Main Content Area */}
-        <article className='space-y-12 md:space-y-16 pt-4'>
-          <header>
+        <article className='space-y-10 md:space-y-12'>
+          <header className='space-y-6 md:space-y-8'>
+            {/* Header Info */}
+            <m.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className='flex flex-wrap items-center gap-6'
+            >
+              <Link href='/' className='text-sm font-bold text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors flex items-center gap-2'>
+                <ChevronLeft size={18} />
+                Volver al inicio
+              </Link>
+              <div className='h-4 w-px bg-zinc-200 dark:bg-zinc-800' />
+              <span className={`px-3 py-1 rounded-full text-[11px] font-bold border uppercase tracking-wider ${levelClass}`}>
+                {levelLabel}
+              </span>
+            </m.div>
+
+            {/* Question Title */}
             <h1 className='text-3xl md:text-5xl font-black text-zinc-900 dark:text-white leading-[1.15] tracking-tight'>
               {title}
             </h1>
           </header>
 
           {/* Answer Section */}
-          <section className='pt-10 border-t border-zinc-200 dark:border-zinc-800'>
+          <section className='pt-8 border-t border-zinc-200 dark:border-zinc-800'>
             <div
               className='prose prose-zinc dark:prose-invert max-w-none
                 prose-p:text-zinc-700 dark:prose-p:text-zinc-300 prose-p:leading-relaxed prose-p:mb-6 prose-p:text-[16px]
