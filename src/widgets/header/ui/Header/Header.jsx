@@ -47,8 +47,8 @@ export function Header () {
 
         <div className='flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-indigo-50/80 to-purple-50/80 dark:from-indigo-950/20 dark:to-purple-950/20 border border-indigo-100/50 dark:border-indigo-900/30 text-xs font-black text-indigo-600 dark:text-indigo-400 shadow-sm'>
           <span className='relative flex h-2 w-2 mr-0.5'>
-            <span className='animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75'></span>
-            <span className='relative inline-flex rounded-full h-2 w-2 bg-indigo-500'></span>
+            <span className='animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75' />
+            <span className='relative inline-flex rounded-full h-2 w-2 bg-indigo-500' />
           </span>
           <span>{read}</span>
           <span className='opacity-50'>/</span>
